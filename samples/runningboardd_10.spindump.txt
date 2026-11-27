@@ -1,0 +1,1850 @@
+Analysis of sampling runningboardd (pid 697) every 1 millisecond
+Process:         runningboardd [697]
+Path:            /usr/libexec/runningboardd
+Identifier:      runningboardd
+Version:         1084.40.7
+Code Type:       ARM64E
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-11-24 8:02:46.927 PM +0000
+Launch Time:     2026-11-19 9:31:27.665 AM +0000
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         13.7M
+Physical footprint (peak):  16.8M
+Idle exit:                  dirty
+----
+
+Call graph:
+    1834 Thread_1   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1834 start  (in dyld) + 6652
+    +   1834 ???  (in runningboardd)  load address
+    +     1834 CFRunLoopRun  (in CoreFoundation) + 64
+    +       1834 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536
+    +         1834 __CFRunLoopRun  (in CoreFoundation) + 1172
+    +           1834 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160
+    +             1834 mach_msg  (in libsystem_kernel.dylib) + 24
+    +               1834 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    +                 1834 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +                   1834 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    1834 Thread_2   DispatchQueue_543: app exceptions timeout queue  (serial)
+    + 1834 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1834 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     1834 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       1834 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         1834 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +           1834 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +             1834 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +               1834 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +                 1834 __31+[_LSExceptions sharedInstance]_block_invoke_2  (in LaunchServices) + 20
+    1833 Thread_3
+    + 1833 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1833 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    +     1833 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    1803 Thread_4
+    + 1796 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 1796 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    + !   1796 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + 7 start_wqthread  (in libsystem_pthread.dylib) + 0
+    1757 Thread_5
+    + 1757 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1757 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    +     1757 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    1729 Thread_6
+    + 1727 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 1727 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    + !   1727 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + 2 start_wqthread  (in libsystem_pthread.dylib) + 0
+    1646 Thread_7
+    + 1646 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1646 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    +     1646 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    1286 Thread_8
+    + 1280 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 1280 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    + !   1280 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + 6 start_wqthread  (in libsystem_pthread.dylib) + 0
+    1278 Thread_<multiple>   DispatchQueue_63: com.apple.runningboard.client-workloop  (serial)
+    + 1278 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1278 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     1278 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       1278 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         1245 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +         ! 1239 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +         ! : 1239 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +         ! :   738 _dispatch_mach_barrier_invoke  (in libdispatch.dylib) + 612
+    +         ! :   | 738 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +         ! :   |   738 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +         ! :   |     738 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +         ! :   |       738 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +         ! :   349 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 652
+    +         ! :   | 348 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +         ! :   | + 348 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +         ! :   | +   348 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +         ! :   | +     348 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +         ! :   | 1 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 292
+    +         ! :   |   1 _voucher_xref_dispose  (in libdispatch.dylib) + 216
+    +         ! :   |     1 -[OS_voucher dealloc]  (in libdispatch.dylib) + 28
+    +         ! :   |       1 _voucher_dispose  (in libdispatch.dylib) + 88
+    +         ! :   |         1 _voucher_dealloc_mach_voucher  (in libdispatch.dylib) + 16
+    +         ! :   |           1 mach_port_deallocate  (in libsystem_kernel.dylib) + 28
+    +         ! :   |             1 _kernelrpc_mach_port_deallocate_trap  (in libsystem_kernel.dylib) + 8
+    +         ! :   152 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    +         ! :     152 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    +         ! :       152 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    +         ! :         152 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    +         ! :           148 __29-[RBConnectionListener start]_block_invoke.30  (in RunningBoard) + 352
+    +         ! :           + 79 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 2932
+    +         ! :           + ! 79 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +         ! :           + !   78 __36-[RBConnectionClient handleMessage:]_block_invoke_3  (in RunningBoard) + 464
+    +         ! :           + !   : 67 -[RBConnectionClient acquireAssertionForDescriptor:withReply:]  (in RunningBoard) + 332
+    +         ! :           + !   : | 67 -[RBAssertionManager acquireAssertionWithContext:completion:]  (in RunningBoard) + 472
+    +         ! :           + !   : |   36 -[RBAssertionManager commitBatchWithContext:completion:]  (in RunningBoard) + 1328
+    +         ! :           + !   : |   + 36 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    +         ! :           + !   : |   +   36 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    +         ! :           + !   : |   +     36 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    +         ! :           + !   : |   +       36 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         ! :           + !   : |   +         36 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         ! :           + !   : |   16 -[RBAssertionManager commitBatchWithContext:completion:]  (in RunningBoard) + 632
+    +         ! :           + !   : |   + 16 -[RBAssertionManager _lock_createAssertionsForBatchContext:originatorState:errorsByIndex:]  (in RunningBoard) + 232
+    +         ! :           + !   : |   +   7 -[RBAssertionManager _lock_createAssertionForDescriptor:originatorState:acquisitionContext:error:]  (in RunningBoard) + 312
+    +         ! :           + !   : |   +   ! 5 -[RBSAssertionDescriptor debugDescription]  (in RunningBoardServices) + 140
+    +         ! :           + !   : |   +   ! : 5 -[NSString initWithFormat:]  (in Foundation) + 52
+    +         ! :           + !   : |   +   ! :   5 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +         ! :           + !   : |   +   ! :     5 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 256
+    +         ! :           + !   : |   +   ! :       5 _CFRelease  (in CoreFoundation) + 308
+    +         ! :           + !   : |   +   ! :         5 __CFStringDeallocate  (in CoreFoundation) + 200
+    +         ! :           + !   : |   +   ! :           5 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    +         ! :           + !   : |   +   ! :             5 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 16
+    +         ! :           + !   : |   +   ! :               5 madvise  (in libsystem_kernel.dylib) + 8
+    +         ! :           + !   : |   +   ! 2 -[RBSAssertionDescriptor debugDescription]  (in RunningBoardServices) + 152
+    +         ! :           + !   : |   +   !   2 objc_release  (in libobjc.A.dylib) + 120
+    +         ! :           + !   : |   +   6 -[RBAssertionManager _lock_createAssertionForDescriptor:originatorState:acquisitionContext:error:]  (in RunningBoard) + 880
+    +         ! :           + !   : |   +   ! 6 -[RBAssertionManager _lock_createAssertionWithAcquisitionContext:attributeContext:concreteTarget:targetIdentity:originator:error:]  (in RunningBoard) + 504
+    +         ! :           + !   : |   +   !   6 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +         ! :           + !   : |   +   !     6 _os_log  (in libsystem_trace.dylib) + 160
+    +         ! :           + !   : |   +   !       6 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 800
+    +         ! :           + !   : |   +   !         6 os_log_fmt_flatten  (in libsystem_trace.dylib) + 1656
+    +         ! :           + !   : |   +   !           6 _os_log_fmt_flatten_object_impl  (in libsystem_trace.dylib) + 184
+    +         ! :           + !   : |   +   !             6 _os_log_fmt_flatten_NSCF  (in libsystem_trace.dylib) + 64
+    +         ! :           + !   : |   +   !               6 _NS_os_log_callback  (in Foundation) + 352
+    +         ! :           + !   : |   +   !                 6 -[NSString(NSStringOtherEncodings) getBytes:maxLength:usedLength:encoding:options:range:remainingRange:]  (in Foundation) + 260
+    +         ! :           + !   : |   +   !                   6 __CFStringEncodeByteStream  (in CoreFoundation) + 152
+    +         ! :           + !   : |   +   !                     6 _CFStringGetUTF8PtrWithOptions  (in CoreFoundation) + 0
+    +         ! :           + !   : |   +   3 -[RBAssertionManager _lock_createAssertionForDescriptor:originatorState:acquisitionContext:error:]  (in RunningBoard) + 796
+    +         ! :           + !   : |   +     3 -[RBAssertionManager _lock_validateDescriptor:originatorProcess:originatorState:concreteTarget:targetProcess:targetIdentity:targetIdentifier:targetState:acquisitionContext:error:]  (in RunningBoard) + 548
+    +         ! :           + !   : |   +       3 -[RBAssertionDescriptorValidator isAssertionValidForContext:error:]  (in RunningBoard) + 396
+    +         ! :           + !   : |   +         3 -[RBSDomainAttribute(RBProcessState) isValidForContext:withError:]  (in RunningBoard) + 160
+    +         ! :           + !   : |   +           3 -[RBDomainAttributeManager attributesForDomain:andName:context:withError:]  (in RunningBoard) + 324
+    +         ! :           + !   : |   +             3 -[RBDomainAttributeManager _compareTargetBundleProperties:withContext:]  (in RunningBoard) + 208
+    +         ! :           + !   : |   +               3 -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 328
+    +         ! :           + !   : |   +                 3 __NSDICTIONARY_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 24
+    +         ! :           + !   : |   +                   3 __71-[RBDomainAttributeManager _compareTargetBundleProperties:withContext:]_block_invoke  (in RunningBoard) + 772
+    +         ! :           + !   : |   +                     3 -[RBBundleProperties isExtension]  (in RunningBoard) + 20
+    +         ! :           + !   : |   +                       3 -[RBBundleProperties extensionPointIdentifier]  (in RunningBoard) + 20
+    +         ! :           + !   : |   +                         3 -[RBBundleProperties _bundleProperties]  (in RunningBoard) + 40
+    +         ! :           + !   : |   +                           3 -[RBBundleProperties _xpcBundleProperties]  (in RunningBoard) + 48
+    +         ! :           + !   : |   +                             3 -[RBBundlePropertiesBSXPCProvider propertiesForIdentifier:]  (in RunningBoard) + 0
+    +         ! :           + !   : |   15 -[RBAssertionManager commitBatchWithContext:completion:]  (in RunningBoard) + 336
+    +         ! :           + !   : |     15 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 172
+    +         ! :           + !   : |       15 __ulock_wait2  (in libsystem_kernel.dylib) + 8
+    +         ! :           + !   : 11 -[RBConnectionClient acquireAssertionForDescriptor:withReply:]  (in RunningBoard) + 88
+    +         ! :           + !   :   11 -[RBConnectionClient _trackTargetProcessForDescriptor:]  (in RunningBoard) + 80
+    +         ! :           + !   :     11 -[RBProcessManager processForIdentifier:]  (in RunningBoard) + 64
+    +         ! :           + !   :       6 -[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]  (in RunningBoard) + 308
+    +         ! :           + !   :       + 6 -[RBProcessManager _resolveProcessWithIdentifier:auditToken:properties:]  (in RunningBoard) + 112
+    +         ! :           + !   :       +   5 +[RBLaunchdProperties propertiesForPid:]  (in RunningBoard) + 52
+    +         ! :           + !   :       +   ! 4 +[LASSProperties4RB propertiesForPid:error:]  (in AppServerSupport) + 96
+    +         ! :           + !   :       +   ! : 4 _xpc_interface_routine  (in libxpc.dylib) + 248
+    +         ! :           + !   :       +   ! :   4 _xpc_pipe_routine  (in libxpc.dylib) + 420
+    +         ! :           + !   :       +   ! :     4 _xpc_pipe_mach_msg  (in libxpc.dylib) + 56
+    +         ! :           + !   :       +   ! :       4 mach_msg  (in libsystem_kernel.dylib) + 24
+    +         ! :           + !   :       +   ! :         4 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    +         ! :           + !   :       +   ! :           4 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +         ! :           + !   :       +   ! :             4 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    +         ! :           + !   :       +   ! 1 +[LASSProperties4RB propertiesForPid:error:]  (in AppServerSupport) + 268
+    +         ! :           + !   :       +   !   1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +         ! :           + !   :       +   !     1 _xpc_dictionary_dispose  (in libxpc.dylib) + 212
+    +         ! :           + !   :       +   !       1 -[OS_xpc_payload dealloc]  (in libxpc.dylib) + 76
+    +         ! :           + !   :       +   !         1 dispatch_release  (in libdispatch.dylib) + 152
+    +         ! :           + !   :       +   !           1 _dispatch_dispose  (in libdispatch.dylib) + 204
+    +         ! :           + !   :       +   !             1 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    +         ! :           + !   :       +   !               1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 16
+    +         ! :           + !   :       +   !                 1 madvise  (in libsystem_kernel.dylib) + 8
+    +         ! :           + !   :       +   1 +[RBLaunchdProperties propertiesForPid:]  (in RunningBoard) + 192
+    +         ! :           + !   :       +     1 +[RBLaunchdProperties _instanceWithProperties:]  (in RunningBoard) + 56
+    +         ! :           + !   :       +       1 -[RBLaunchdProperties _initWithProperties:]  (in RunningBoard) + 260
+    +         ! :           + !   :       +         1 -[RBLaunchdProperties _parseLASSProperties:]  (in RunningBoard) + 160
+    +         ! :           + !   :       +           1 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +         ! :           + !   :       +             1 _os_log  (in libsystem_trace.dylib) + 160
+    +         ! :           + !   :       +               1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 6548
+    +         ! :           + !   :       +                 1 voucher_activity_trace_v_2  (in libdispatch.dylib) + 364
+    +         ! :           + !   :       +                   1 _voucher_get_current_persona_id  (in libdispatch.dylib) + 92
+    +         ! :           + !   :       +                     1 mach_voucher_attr_command  (in libsystem_kernel.dylib) + 280
+    +         ! :           + !   :       +                       1 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +         ! :           + !   :       +                         1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    +         ! :           + !   :       5 -[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]  (in RunningBoard) + 488
+    +         ! :           + !   :         3 -[RBProcessManager _executeLifecycleEventForIdentity:sync:withBlock:]  (in RunningBoard) + 120
+    +         ! :           + !   :         ! 3 -[RBProcessManager _releaseLifecycleQueueForIdentity:]  (in RunningBoard) + 68
+    +         ! :           + !   :         !   3 CFBasicHashGetCountOfKey  (in CoreFoundation) + 184
+    +         ! :           + !   :         !     3 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 400
+    +         ! :           + !   :         2 -[RBProcessManager _executeLifecycleEventForIdentity:sync:withBlock:]  (in RunningBoard) + 84
+    +         ! :           + !   :           2 -[RBProcessManager _getLifecycleQueueForIdentity:]  (in RunningBoard) + 148
+    +         ! :           + !   :             2 +[NSString stringWithFormat:]  (in Foundation) + 68
+    +         ! :           + !   :               2 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +         ! :           + !   :                 2 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 200
+    +         ! :           + !   :                   2 __CFStringCreateImmutableFunnel3  (in CoreFoundation) + 2800
+    +         ! :           + !   1 __36-[RBConnectionClient handleMessage:]_block_invoke_3  (in RunningBoard) + 104
+    +         ! :           + !     1 -[RBSXPCMessage decodeArgumentCollection:withClass:atIndex:allowNil:error:]  (in RunningBoardServices) + 308
+    +         ! :           + !       1 -[RBSXPCCoder decodeObjectOfClass:forKey:]  (in RunningBoardServices) + 60
+    +         ! :           + !         1 _BSXPCDecodeObjectForKey  (in RunningBoardServices) + 148
+    +         ! :           + !           1 _BSXPCDecodeObjectFromContext  (in RunningBoardServices) + 2852
+    +         ! :           + !             1 -[RBSAssertionDescriptor initWithRBSXPCCoder:]  (in RunningBoardServices) + 176
+    +         ! :           + !               1 -[RBSXPCCoder decodeObjectOfClass:forKey:]  (in RunningBoardServices) + 60
+    +         ! :           + !                 1 _BSXPCDecodeObjectForKey  (in RunningBoardServices) + 148
+    +         ! :           + !                   1 _BSXPCDecodeObjectFromContext  (in RunningBoardServices) + 1720
+    +         ! :           + !                     1 RBSCreateDeserializedStringFromXPCDictionaryWithKey  (in RunningBoardServices) + 76
+    +         ! :           + !                       1 __CFStringCreateImmutableFunnel3  (in CoreFoundation) + 1648
+    +         ! :           + 45 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 5884
+    +         ! :           + ! 30 __36-[RBConnectionClient handleMessage:]_block_invoke  (in RunningBoard) + 224
+    +         ! :           + ! : 30 -[RBSXPCCoder encodeObject:forKey:]  (in RunningBoardServices) + 92
+    +         ! :           + ! :   30 _RBSXPCEncodeObjectForKey  (in RunningBoardServices) + 1708
+    +         ! :           + ! :     30 _BSXPCEncodeDictionaryWithKey  (in RunningBoardServices) + 220
+    +         ! :           + ! :       17 ___RBSXPCEncodeObjectForKey_block_invoke_2  (in RunningBoardServices) + 132
+    +         ! :           + ! :       | 9 _encodeObject  (in Foundation) + 1264
+    +         ! :           + ! :       | + 5 _encodeObject  (in Foundation) + 2176
+    +         ! :           + ! :       | + ! 5 objc_msgSend  (in libobjcMsgSend.dylib) + 80
+    +         ! :           + ! :       | + 4 _encodeObject  (in Foundation) + 2616
+    +         ! :           + ! :       | +   4 CFArraySetValueAtIndex  (in CoreFoundation) + 0
+    +         ! :           + ! :       | 8 _encodeObject  (in Foundation) + 708
+    +         ! :           + ! :       |   8 CFDictionarySetValue  (in CoreFoundation) + 212
+    +         ! :           + ! :       |     8 CFBasicHashSetValue  (in CoreFoundation) + 0
+    +         ! :           + ! :       13 ___RBSXPCEncodeObjectForKey_block_invoke_2  (in RunningBoardServices) + 108
+    +         ! :           + ! :         13 RBSSerializeStringToXPCDictionaryWithKey  (in RunningBoardServices) + 68
+    +         ! :           + ! :           13 -[NSTaggedPointerString UTF8String]  (in CoreFoundation) + 300
+    +         ! :           + ! :             13 objc_autorelease  (in libobjc.A.dylib) + 352
+    +         ! :           + ! 15 __36-[RBConnectionClient handleMessage:]_block_invoke  (in RunningBoard) + 232
+    +         ! :           + !   15 -[RBSXPCMessageReply send]  (in RunningBoardServices) + 32
+    +         ! :           + !     15 -[RBSXPCMessageReply send].cold.1  (in RunningBoardServices) + 76
+    +         ! :           + !       15 xpc_connection_send_message  (in libxpc.dylib) + 136
+    +         ! :           + !         15 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    +         ! :           + !           15 _xpc_serializer_pack  (in libxpc.dylib) + 160
+    +         ! :           + !             15 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    +         ! :           + !               15 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +         ! :           + !                 15 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 68
+    +         ! :           + 7 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 140
+    +         ! :           + ! 7 -[RBSXPCMessage reply]  (in RunningBoardServices) + 104
+    +         ! :           + !   7 -[RBSXPCMessageReply _initWithMessage:]  (in RunningBoardServices) + 184
+    +         ! :           + !     7 -[RBSXPCMessageContext _initWithHandoffToken:]  (in RunningBoardServices) + 116
+    +         ! :           + !       7 objc_retain_x28  (in libobjc.A.dylib) + 68
+    +         ! :           + 7 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 644
+    +         ! :           + ! 7 kpersona_info  (in libsystem_kernel.dylib) + 56
+    +         ! :           + !   7 __persona  (in libsystem_kernel.dylib) + 8
+    +         ! :           + 5 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 868
+    +         ! :           + ! 5 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +         ! :           + !   5 _os_log  (in libsystem_trace.dylib) + 160
+    +         ! :           + !     5 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 800
+    +         ! :           + !       5 os_log_fmt_flatten  (in libsystem_trace.dylib) + 1656
+    +         ! :           + !         5 _os_log_fmt_flatten_object_impl  (in libsystem_trace.dylib) + 184
+    +         ! :           + !           5 _os_log_fmt_flatten_NSCF  (in libsystem_trace.dylib) + 64
+    +         ! :           + !             5 _NS_os_log_callback  (in Foundation) + 280
+    +         ! :           + !               5 -[RBProcess description]  (in RunningBoard) + 0
+    +         ! :           + 2 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 2040
+    +         ! :           + ! 2 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +         ! :           + !   2 __36-[RBConnectionClient handleMessage:]_block_invoke.46  (in RunningBoard) + 332
+    +         ! :           + !     1 __36-[RBConnectionClient handleMessage:]_block_invoke.46.cold.1  (in RunningBoard) + 44
+    +         ! :           + !     : 1 -[RBConnectionClient _setReadyWithConnection:]  (in RunningBoard) + 124
+    +         ! :           + !     :   1 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +         ! :           + !     :     1 _os_log  (in libsystem_trace.dylib) + 160
+    +         ! :           + !     :       1 ???  (in <unknown binary>)
+    +         ! :           + !     1 __36-[RBConnectionClient handleMessage:]_block_invoke.46.cold.1  (in RunningBoard) + 68
+    +         ! :           + !       1 -[RBConnectionClient handshakeWithRequest:]  (in RunningBoard) + 1036
+    +         ! :           + !         1 -[RBAssertionManager commitBatchWithContext:completion:]  (in RunningBoard) + 1912
+    +         ! :           + !           1 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    +         ! :           + !             1 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         ! :           + !               1 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         ! :           + 2 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 3076
+    +         ! :           + ! 2 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +         ! :           + !   2 __36-[RBConnectionClient handleMessage:]_block_invoke.72  (in RunningBoard) + 340
+    +         ! :           + !     2 -[RBConnectionClient invalidateAssertionWithIdentifier:sync:error:]  (in RunningBoard) + 144
+    +         ! :           + !       2 -[RBAssertionManager invalidateAssertionFromOriginator:sync:withIdentifier:]  (in RunningBoard) + 148
+    +         ! :           + !         2 -[RBAssertionManager _invalidateAssertion:sync:]  (in RunningBoard) + 92
+    +         ! :           + !           2 -[RBAssertionManager _lock_invalidateAssertions:forceSync:]  (in RunningBoard) + 396
+    +         ! :           + !             1 -[RBAssertionManager _lock_enqueueAssertionsForRemoval:]  (in RunningBoard) + 72
+    +         ! :           + !             : 1 -[NSMutableSet unionSet:]  (in CoreFoundation) + 396
+    +         ! :           + !             :   1 -[__NSSingleObjectSetI count]  (in CoreFoundation) + 0
+    +         ! :           + !             1 -[RBAssertionManager _lock_enqueueAssertionsForRemoval:]  (in RunningBoard) + 220
+    +         ! :           + !               1 -[RBTimeProvider executeAfter:onQueue:block:]  (in RunningBoard) + 88
+    +         ! :           + !                 1 dispatch_after  (in libdispatch.dylib) + 200
+    +         ! :           + !                   1 dispatch_source_create  (in libdispatch.dylib) + 60
+    +         ! :           + !                     1 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    +         ! :           + !                       1 class_createInstance  (in libobjc.A.dylib) + 76
+    +         ! :           + !                         1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 116
+    +         ! :           + 1 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 2196
+    +         ! :           +   1 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 48
+    +         ! :           +     1 _os_activity_create_addr  (in libsystem_trace.dylib) + 1128
+    +         ! :           +       1 voucher_activity_create_with_data_2  (in libdispatch.dylib) + 132
+    +         ! :           4 __29-[RBConnectionListener start]_block_invoke.30  (in RunningBoard) + 36
+    +         ! :             4 -[OS_object retain]  (in libdispatch.dylib) + 0
+    +         ! 6 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +         24 _dispatch_workloop_invoke  (in libdispatch.dylib) + 2036
+    +         ! 24 _dispatch_event_loop_drain  (in libdispatch.dylib) + 368
+    +         !   22 _dispatch_kq_drain  (in libdispatch.dylib) + 164
+    +         !   : 22 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         !   :   22 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         !   2 _dispatch_kq_drain  (in libdispatch.dylib) + 120
+    +         !     2 __bzero  (in libsystem_platform.dylib) + 32
+    +         9 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1392
+    +           9 <deduplicated_symbol>  (in libdispatch.dylib) + 36
+    +             9 _dispatch_event_loop_drain  (in libdispatch.dylib) + 368
+    +               9 _dispatch_kq_drain  (in libdispatch.dylib) + 164
+    +                 9 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +                   9 kevent_id  (in libsystem_kernel.dylib) + 8
+    699 Thread_9
+    + 688 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 688 _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+    + !   688 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + 11 start_wqthread  (in libsystem_pthread.dylib) + 0
+    191 Thread_<multiple>   DispatchQueue_43: RBAssertionManagerCallOut  (serial)
+    + 191 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   191 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     191 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       191 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         185 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +         ! 185 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +         !   185 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +         !     185 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +         !       64 -[RBDaemon assertionManager:didInvalidateAssertions:]  (in RunningBoard) + 780
+    +         !       : 37 -[RBConnectionClient didInvalidateAssertions:]  (in RunningBoard) + 1060
+    +         !       : | 37 +[RBSXPCMessage messageForMethod:varguments:]  (in RunningBoardServices) + 160
+    +         !       : |   37 +[RBSXPCMessage messageForMethod:arguments:]  (in RunningBoardServices) + 180
+    +         !       : |     24 +[RBSXPCMessage messageWithEncoder:]  (in RunningBoardServices) + 80
+    +         !       : |     + 24 __44+[RBSXPCMessage messageForMethod:arguments:]_block_invoke  (in RunningBoardServices) + 160
+    +         !       : |     +   24 -[RBSXPCCoder encodeObject:forKey:]  (in RunningBoardServices) + 92
+    +         !       : |     +     14 _RBSXPCEncodeObjectForKey  (in RunningBoardServices) + 1708
+    +         !       : |     +     ! 14 _BSXPCEncodeDictionaryWithKey  (in RunningBoardServices) + 220
+    +         !       : |     +     !   13 ___RBSXPCEncodeObjectForKey_block_invoke_2  (in RunningBoardServices) + 132
+    +         !       : |     +     !   : 11 _encodeObject  (in Foundation) + 1264
+    +         !       : |     +     !   : | 9 _encodeObject  (in Foundation) + 1264
+    +         !       : |     +     !   : | + 9 -[NSDictionary(NSDictionary) encodeWithCoder:]  (in Foundation) + 568
+    +         !       : |     +     !   : | +   9 -[NSKeyedArchiver _encodeArrayOfObjects:forKey:]  (in Foundation) + 484
+    +         !       : |     +     !   : | +     9 _encodeObject  (in Foundation) + 2176
+    +         !       : |     +     !   : | +       9 __CFStringCreateImmutableFunnel3  (in CoreFoundation) + 1880
+    +         !       : |     +     !   : | +         9 CFRetain  (in CoreFoundation) + 96
+    +         !       : |     +     !   : | 2 _encodeObject  (in Foundation) + 848
+    +         !       : |     +     !   : |   2 +[NSKeyedArchiver classNameForClass:]  (in Foundation) + 52
+    +         !       : |     +     !   : |     2 CFDictionaryGetValue  (in CoreFoundation) + 152
+    +         !       : |     +     !   : |       2 CFBasicHashFindBucket  (in CoreFoundation) + 56
+    +         !       : |     +     !   : 2 _encodeObject  (in Foundation) + 2028
+    +         !       : |     +     !   :   2 objc_msgSend  (in libobjcMsgSend.dylib) + 8
+    +         !       : |     +     !   1 ___RBSXPCEncodeObjectForKey_block_invoke_2  (in RunningBoardServices) + 84
+    +         !       : |     +     !     1 +[NSString stringWithFormat:]  (in Foundation) + 68
+    +         !       : |     +     !       1 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +         !       : |     +     !         1 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 280
+    +         !       : |     +     10 _RBSXPCEncodeObjectForKey  (in RunningBoardServices) + 1576
+    +         !       : |     +       10 -[NSKeyedArchiver initRequiringSecureCoding:]  (in Foundation) + 24
+    +         !       : |     +         10 -[NSKeyedArchiver init]  (in Foundation) + 0
+    +         !       : |     13 +[RBSXPCMessage messageWithEncoder:]  (in RunningBoardServices) + 52
+    +         !       : |       13 -[RBSXPCMessage init]  (in RunningBoardServices) + 52
+    +         !       : |         13 -[RBSXPCMessage _initWithMessage:]  (in RunningBoardServices) + 240
+    +         !       : |           13 -[RBSXPCCoder decodeStringForKey:]  (in RunningBoardServices) + 80
+    +         !       : |             13 -[__NSCFConstantString release]  (in CoreFoundation) + 0
+    +         !       : 15 -[RBConnectionClient didInvalidateAssertions:]  (in RunningBoard) + 1076
+    +         !       : | 15 -[RBSXPCMessage sendToConnection:completion:]  (in RunningBoardServices) + 92
+    +         !       : |   8 -[RBSXPCMessage sendToConnection:replyQueue:completion:]  (in RunningBoardServices) + 152
+    +         !       : |   + 8 -[RBSXPCCoder _finishCoding]  (in RunningBoardServices) + 52
+    +         !       : |   +   8 -[NSKeyedArchiver encodedData]  (in Foundation) + 124
+    +         !       : |   +     8 -[NSKeyedArchiver finishEncoding]  (in Foundation) + 112
+    +         !       : |   7 -[RBSXPCMessage sendToConnection:replyQueue:completion:]  (in RunningBoardServices) + 416
+    +         !       : |     7 xpc_connection_send_message  (in libxpc.dylib) + 176
+    +         !       : |       7 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    +         !       : |         7 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    +         !       : |           7 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    +         !       : |             7 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    +         !       : |               7 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    +         !       : |                 7 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +         !       : |                   7 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    +         !       : 12 -[RBConnectionClient didInvalidateAssertions:]  (in RunningBoard) + 256
+    +         !       :   12 -[RBSProcessIdentifier isEqual:]  (in RunningBoardServices) + 0,132  [,]
+    +         !       62 -[RBDaemon assertionManager:didUpdateProcessStates:completion:]  (in RunningBoard) + 180
+    +         !       : 62 -[RBCoalitionManager didUpdateProcessStates:]  (in RunningBoard) + 652
+    +         !       :   62 -[RBCoalition enumerateProcessesUsingBlock:]  (in RunningBoard) + 128
+    +         !       :     46 -[RBProcessMap enumerateWithBlock:]  (in RunningBoard) + 168
+    +         !       :     | 28 -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 328
+    +         !       :     | + 28 __NSDICTIONARY_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 24
+    +         !       :     | +   28 __35-[RBProcessMap enumerateWithBlock:]_block_invoke  (in RunningBoard) + 116
+    +         !       :     | +     27 __44-[RBCoalition enumerateProcessesUsingBlock:]_block_invoke  (in RunningBoard) + 60
+    +         !       :     | +     ! 16 -[RBProcessMap valueForIdentity:]  (in RunningBoard) + 64
+    +         !       :     | +     ! : 7 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 164
+    +         !       :     | +     ! : | 6 -[RBSProcessIdentity isEqual:]  (in RunningBoardServices) + 0
+    +         !       :     | +     ! : | 1 objc_msgSend  (in libobjcMsgSend.dylib) + 56
+    +         !       :     | +     ! : 6 objc_msgSend  (in libobjcMsgSend20.dylib) + 8
+    +         !       :     | +     ! : 3 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 248
+    +         !       :     | +     ! 5 -[RBProcessMap valueForIdentity:]  (in RunningBoard) + 92
+    +         !       :     | +     ! : 5 objc_claimAutoreleasedReturnValue  (in libobjc.A.dylib) + 0
+    +         !       :     | +     ! 4 -[RBProcessMap valueForIdentity:]  (in RunningBoard) + 68
+    +         !       :     | +     ! : 4 objc_claimAutoreleasedReturnValue  (in libobjc.A.dylib) + 4
+    +         !       :     | +     ! 2 -[RBProcessMap valueForIdentity:]  (in RunningBoard) + 88
+    +         !       :     | +     !   2 +[NSNull null]  (in CoreFoundation) + 0
+    +         !       :     | +     1 __44-[RBCoalition enumerateProcessesUsingBlock:]_block_invoke  (in RunningBoard) + 60
+    +         !       :     | 11 -[NSDictionary enumerateKeysAndObjectsUsingBlock:]  (in CoreFoundation) + 92,76  [,]
+    +         !       :     | 5 -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 300
+    +         !       :     | 2 -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 304
+    +         !       :     |   2 _CFAutoreleasePoolPush  (in CoreFoundation) + 4
+    +         !       :     8 -[RBProcessMap enumerateWithBlock:]  (in RunningBoard) + 60
+    +         !       :     | 7 -[__NSDictionaryM copy]  (in CoreFoundation) + 104
+    +         !       :     | + 7 __CFAllocateObject  (in CoreFoundation) + 20
+    +         !       :     | +   7 class_createInstance  (in libobjc.A.dylib) + 76
+    +         !       :     | +     7 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 828
+    +         !       :     | 1 -[__NSDictionaryM copy]  (in CoreFoundation) + 108
+    +         !       :     |   1 _cow_copy  (in CoreFoundation) + 196
+    +         !       :     |     1 cow_copy_instance  (in CoreFoundation) + 0
+    +         !       :     8 -[RBProcessMap enumerateWithBlock:]  (in RunningBoard) + 96
+    +         !       49 __140-[RBAssertionManager _acquireAssertions:invalidateIdentifiers:forOriginatorProcess:completionPolicy:acquisitionErrorsByIndex:completeStage:]_block_invoke  (in RunningBoard) + 148
+    +         !       : 43 -[RBDaemon assertionManager:didUpdateProcessStates:completion:]  (in RunningBoard) + 180
+    +         !       : | 43 -[RBCoalitionManager didUpdateProcessStates:]  (in RunningBoard) + 652
+    +         !       : |   43 -[RBCoalition enumerateProcessesUsingBlock:]  (in RunningBoard) + 128
+    +         !       : |     42 -[RBProcessMap enumerateWithBlock:]  (in RunningBoard) + 168
+    +         !       : |     + 36 -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 328
+    +         !       : |     + ! 36 __NSDICTIONARY_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 24
+    +         !       : |     + !   36 __35-[RBProcessMap enumerateWithBlock:]_block_invoke  (in RunningBoard) + 116
+    +         !       : |     + !     30 __44-[RBCoalition enumerateProcessesUsingBlock:]_block_invoke  (in RunningBoard) + 60
+    +         !       : |     + !     : 30 -[RBProcessMap valueForIdentity:]  (in RunningBoard) + 64
+    +         !       : |     + !     :   19 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 248
+    +         !       : |     + !     :   11 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 164
+    +         !       : |     + !     :     11 -[RBSProcessIdentity isEqual:]  (in RunningBoardServices) + 72,4  [,]
+    +         !       : |     + !     6 __44-[RBCoalition enumerateProcessesUsingBlock:]_block_invoke  (in RunningBoard) + 92
+    +         !       : |     + !       6 __45-[RBCoalitionManager didUpdateProcessStates:]_block_invoke  (in RunningBoard) + 64
+    +         !       : |     + !         6 objc_msgSend  (in libobjcMsgSend20.dylib) + 8,56  [,]
+    +         !       : |     + 6 -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 300
+    +         !       : |     1 objc_msgSend  (in libobjcMsgSend20.dylib) + 8
+    +         !       : 6 -[RBDaemon assertionManager:didUpdateProcessStates:completion:]  (in RunningBoard) + 192
+    +         !       :   6 -[RBPowerAssertionManager didUpdateProcessStates:]  (in RunningBoard) + 128
+    +         !       :     6 _dispatch_workloop_wakeup  (in libdispatch.dylib) + 244
+    +         !       :       6 _dispatch_workloop_wakeup.cold.2  (in libdispatch.dylib) + 40
+    +         !       :         6 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    +         !       :           6 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         !       :             6 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         !       6 -[RBDaemon assertionManager:didRemoveProcess:withState:]  (in RunningBoard) + 100
+    +         !       : 6 -[RBConnectionListener readyClients]  (in RunningBoard) + 52
+    +         !       :   6 -[__NSPlaceholderArray initWithArray:]  (in CoreFoundation) + 52
+    +         !       :     6 -[__NSArrayM copyWithZone:]  (in CoreFoundation) + 0
+    +         !       2 -[RBDaemon assertionManager:didEndTrackingStateForProcessIdentity:]  (in RunningBoard) + 52
+    +         !       : 2 -[RBProcessManager removeStateForProcessIdentity:]  (in RunningBoard) + 0
+    +         !       2 -[RBDaemon assertionManager:didUpdateProcessStates:completion:]  (in RunningBoard) + 168
+    +         !         2 -[RBProcessManager didUpdateProcessStates:completion:]  (in RunningBoard) + 492
+    +         !           2 -[RBProcessManager _executeLifecycleEventForIdentity:sync:withBlock:]  (in RunningBoard) + 256
+    +         !             2 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    +         !               2 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         !                 2 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         6 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           6 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +             6 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +               6 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    +                 6 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    +                   6 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    +                     6 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    +                       6 __29-[RBConnectionListener start]_block_invoke.30  (in RunningBoard) + 352
+    +                         6 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 2932
+    +                           6 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +                             6 __36-[RBConnectionClient handleMessage:]_block_invoke_3  (in RunningBoard) + 464
+    +                               6 -[RBConnectionClient acquireAssertionForDescriptor:withReply:]  (in RunningBoard) + 88
+    +                                 6 -[RBConnectionClient _trackTargetProcessForDescriptor:]  (in RunningBoard) + 80
+    +                                   6 -[RBProcessManager processForIdentifier:]  (in RunningBoard) + 64
+    +                                     6 -[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]  (in RunningBoard) + 488
+    +                                       6 -[RBProcessManager _executeLifecycleEventForIdentity:sync:withBlock:]  (in RunningBoard) + 108
+    +                                         6 _dispatch_async_and_wait_f  (in libdispatch.dylib) + 104
+    +                                           6 _dispatch_async_and_wait_invoke_and_complete_recurse  (in libdispatch.dylib) + 272
+    +                                             6 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                                               6 __76-[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]_block_invoke  (in RunningBoard) + 100
+    +                                                 6 -[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]  (in RunningBoard) + 1756
+    +                                                   6 -[RBDaemon processManager:didAddProcess:withState:]  (in RunningBoard) + 68
+    +                                                     6 -[RBAssertionManager processDidLaunch:]  (in RunningBoard) + 736
+    +                                                       6 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    +                                                         6 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+    +                                                           6 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                                                             6 __39-[RBAssertionManager processDidLaunch:]_block_invoke.70  (in RunningBoard) + 0
+    103 Thread_9   DispatchQueue_124: RBProcessMonitorObserver:[osservice<com.apple.gamepolicyd>:834]  (serial)
+    + 103 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   103 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     103 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       103 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         103 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           103 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             75 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +             ! 75 _dispatch_mach_msg_async_reply_invoke  (in libdispatch.dylib) + 340
+    +             !   75 <deduplicated_symbol>  (in libdispatch.dylib) + 16
+    +             !     56 _xpc_connection_call_reply_async  (in libxpc.dylib) + 108
+    +             !     : 56 _xpc_connection_reply_callout  (in libxpc.dylib) + 124
+    +             !     :   34 __56-[RBSXPCMessage sendToConnection:replyQueue:completion:]_block_invoke.113  (in RunningBoardServices) + 160
+    +             !     :   | 34 __57-[RBProcessMonitorObserver _lock_sendPendingStateUpdates]_block_invoke.106  (in RunningBoard) + 88
+    +             !     :   |   27 -[RBProcessMonitorObserver _lock_sendPendingStateUpdates]  (in RunningBoard) + 296
+    +             !     :   |   + 27 -[RBSXPCMessage sendToConnection:replyQueue:completion:]  (in RunningBoardServices) + 264
+    +             !     :   |   +   16 xpc_connection_send_message_with_reply  (in libxpc.dylib) + 196
+    +             !     :   |   +   ! 16 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    +             !     :   |   +   !   16 _xpc_serializer_pack  (in libxpc.dylib) + 116
+    +             !     :   |   +   !     16 _xpc_is_cyclic  (in libxpc.dylib) + 88
+    +             !     :   |   +   !       16 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    +             !     :   |   +   !         16 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    +             !     :   |   +   !           16 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +             !     :   |   +   !             16 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    +             !     :   |   +   !               8 ___xpc_collection_apply_f_block_invoke_2  (in libxpc.dylib) + 0
+    +             !     :   |   +   !               8 _xpc_is_cyclic_helper  (in libxpc.dylib) + 0,8  [,]
+    +             !     :   |   +   11 xpc_connection_send_message_with_reply  (in libxpc.dylib) + 316
+    +             !     :   |   +     11 _xpc_connection_enqueue  (in libxpc.dylib) + 160
+    +             !     :   |   +       11 dispatch_mach_send_with_result_and_async_reply_4libxpc  (in libdispatch.dylib) + 116
+    +             !     :   |   +         11 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    +             !     :   |   +           11 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    +             !     :   |   +             7 _dispatch_mach_msg_send  (in libdispatch.dylib) + 1144
+    +             !     :   |   +             4 _dispatch_mach_msg_send  (in libdispatch.dylib) + 1176
+    +             !     :   |   +               4 _dispatch_mach_reply_kevent_register  (in libdispatch.dylib) + 8
+    +             !     :   |   7 -[RBProcessMonitorObserver _lock_sendPendingStateUpdates]  (in RunningBoard) + 172
+    +             !     :   |     7 +[RBSXPCMessage messageForMethod:varguments:]  (in RunningBoardServices) + 160
+    +             !     :   |       7 +[RBSXPCMessage messageForMethod:arguments:]  (in RunningBoardServices) + 180
+    +             !     :   |         7 +[RBSXPCMessage messageWithEncoder:]  (in RunningBoardServices) + 80
+    +             !     :   |           7 __44+[RBSXPCMessage messageForMethod:arguments:]_block_invoke  (in RunningBoardServices) + 88
+    +             !     :   |             7 -[RBSXPCCoder encodeObject:forKey:]  (in RunningBoardServices) + 92
+    +             !     :   |               7 _RBSXPCEncodeObjectForKey  (in RunningBoardServices) + 704
+    +             !     :   |                 7 _RBSXPCEncodeObjectForKey  (in RunningBoardServices) + 1336
+    +             !     :   |                   7 _BSXPCEncodeDictionaryWithKey  (in RunningBoardServices) + 220
+    +             !     :   |                     7 ___RBSXPCEncodeObjectForKey_block_invoke.170  (in RunningBoardServices) + 52
+    +             !     :   |                       7 -[RBSProcessState encodeWithRBSXPCCoder:]  (in RunningBoardServices) + 144
+    +             !     :   |                         7 -[RBSProcessState _lock_encodedStateForDescriptor:]  (in RunningBoardServices) + 140
+    +             !     :   |                           5 -[RBSProcessState _lock_finalizeCodingForValues:]  (in RunningBoardServices) + 316
+    +             !     :   |                           ! 5 -[RBSXPCCoder encodeInt64:forKey:]  (in RunningBoardServices) + 48
+    +             !     :   |                           !   5 -[__NSCFString UTF8String]  (in CoreFoundation) + 100
+    +             !     :   |                           !     5 _CFStringGetCStringPtrInternal  (in CoreFoundation) + 512
+    +             !     :   |                           2 -[RBSProcessState _lock_finalizeCodingForValues:]  (in RunningBoardServices) + 104
+    +             !     :   |                             2 +[RBSXPCCoder coderWithMessage:]  (in RunningBoardServices) + 40
+    +             !     :   |                               2 _objc_rootAllocWithZone  (in libobjc.A.dylib) + 52
+    +             !     :   |                                 2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 72
+    +             !     :   8 __56-[RBSXPCMessage sendToConnection:replyQueue:completion:]_block_invoke.113  (in RunningBoardServices) + 160
+    +             !     :   6 -[OS_object release]  (in libdispatch.dylib) + 0
+    +             !     :   5 objc_release  (in libobjc.A.dylib) + 120
+    +             !     :   3 __56-[RBSXPCMessage sendToConnection:replyQueue:completion:]_block_invoke.113  (in RunningBoardServices) + 220
+    +             !     :     3 __56-[RBSXPCMessage sendToConnection:replyQueue:completion:]_block_invoke.113.cold.1  (in RunningBoardServices) + 36
+    +             !     :       3 +[RBSXPCMessage messageForXPCMessage:]  (in RunningBoardServices) + 120
+    +             !     :         3 -[RBSXPCMessage _initWithMessage:]  (in RunningBoardServices) + 204
+    +             !     :           3 +[RBSXPCCoder coderWithMessage:]  (in RunningBoardServices) + 40
+    +             !     :             3 _objc_rootAllocWithZone  (in libobjc.A.dylib) + 52
+    +             !     :               3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 524
+    +             !     10 _xpc_connection_call_reply_async  (in libxpc.dylib) + 164
+    +             !     : 10 _Block_release  (in libsystem_blocks.dylib) + 260
+    +             !     :   10 _xzm_free_pac  (in libsystem_malloc.dylib) + 732
+    +             !     9 _xpc_connection_call_reply_async  (in libxpc.dylib) + 64
+    +             !       9 mach_port_destruct  (in libsystem_kernel.dylib) + 40
+    +             !         9 _kernelrpc_mach_port_destruct_trap  (in libsystem_kernel.dylib) + 4
+    +             28 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +               28 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +                 28 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +                   28 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +                     28 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    83 Thread_<multiple>   DispatchQueue_4132727: com.apple.runningboard.process-manager.osservice<com.apple.DiagnosticsReporter(501)>  (serial)
+    + 83 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   83 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     83 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       83 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         48 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +         ! 48 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +         !   48 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    +         !     48 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    +         !       48 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    +         !         48 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +         !           41 __64-[OSLaunchdJob _setupMonitorSourceWithPort:onQueue:withHandler:]_block_invoke.88  (in AppServerSupport) + 508
+    +         !           : 41 __60-[RBLaunchdJobManager invokeOnProcessDeath:handler:onQueue:]_block_invoke  (in RunningBoard) + 652
+    +         !           :   41 _handleDeath  (in RunningBoard) + 384
+    +         !           :     35 _dispatch_block_invoke_direct  (in libdispatch.dylib) + 284
+    +         !           :     | 35 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +         !           :     |   35 __70-[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]_block_invoke_2  (in RunningBoard) + 140
+    +         !           :     |     26 -[RBProcessManager _removeProcess:]  (in RunningBoard) + 404
+    +         !           :     |     + 26 -[RBDaemon processManager:didRemoveProcess:]  (in RunningBoard) + 348
+    +         !           :     |     +   26 -[RBAssertionManager processDidTerminate:]  (in RunningBoard) + 1132
+    +         !           :     |     +     25 -[RBAssertionManager _lock_removeAssertions:andUpdateChangedAssertions:]  (in RunningBoard) + 184
+    +         !           :     |     +     ! 25 -[RBAssertionManager _lock_updateStatesDueToChangingAssertions:invalidatedAssertions:]  (in RunningBoard) + 280
+    +         !           :     |     +     !   25 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +         !           :     |     +     !     25 __86-[RBAssertionManager _lock_updateStatesDueToChangingAssertions:invalidatedAssertions:]_block_invoke  (in RunningBoard) + 192
+    +         !           :     |     +     !       25 -[RBAssertionStateResolver resolveForAssertions:]  (in RunningBoard) + 176
+    +         !           :     |     +     !         25 -[RBAssertionResolutionContext resolve]  (in RunningBoard) + 176
+    +         !           :     |     +     !           14 -[RBAssertionResolutionContext _updateStatesForAssertion:]  (in RunningBoard) + 308
+    +         !           :     |     +     !           : 14 -[RBAssertionResolutionContext _inheritancesForOriginator:]  (in RunningBoard) + 568
+    +         !           :     |     +     !           :   14 -[RBProcessMap setValue:forIdentity:]  (in RunningBoard) + 204
+    +         !           :     |     +     !           :     14 -[__NSDictionaryM setObject:forKey:]  (in CoreFoundation) + 584
+    +         !           :     |     +     !           :       14 -[RBSProcessIdentity copyWithZone:]  (in RunningBoardServices) + 0
+    +         !           :     |     +     !           9 ???  (in <unknown binary>)
+    +         !           :     |     +     !           2 -[RBAssertionResolutionContext _updateStatesForAssertion:]  (in RunningBoard) + 696
+    +         !           :     |     +     !             2 -[RBAssertionResolutionContext _resolveProcessStateForTarget:ofType:viaAssertion:]  (in RunningBoard) + 8
+    +         !           :     |     +     1 -[RBAssertionManager _lock_removeAssertions:andUpdateChangedAssertions:]  (in RunningBoard) + 204
+    +         !           :     |     +       1 -[RBAssertionManager _lock_finalizeRemovingAssertions:]  (in RunningBoard) + 152
+    +         !           :     |     +         1 -[RBAssertionManager _lock_removeAssertion:]  (in RunningBoard) + 0
+    +         !           :     |     6 -[RBProcessManager _removeProcess:]  (in RunningBoard) + 240
+    +         !           :     |     + 6 -[RBLaunchdJobManager _removeJobWithInstance:orJob:error:]  (in RunningBoard) + 172
+    +         !           :     |     +   6 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +         !           :     |     +     6 _os_log  (in libsystem_trace.dylib) + 160
+    +         !           :     |     +       6 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 800
+    +         !           :     |     +         6 os_log_fmt_flatten  (in libsystem_trace.dylib) + 1656
+    +         !           :     |     +           6 _os_log_fmt_flatten_object_impl  (in libsystem_trace.dylib) + 184
+    +         !           :     |     +             6 _os_log_fmt_flatten_NSCF  (in libsystem_trace.dylib) + 64
+    +         !           :     |     +               6 _NS_os_log_callback  (in Foundation) + 280
+    +         !           :     |     +                 6 ???  (in <unknown binary>)
+    +         !           :     |     3 -[RBProcessManager _removeProcess:]  (in RunningBoard) + 136
+    +         !           :     |       3 -[RBProcess invalidate]  (in RunningBoard) + 244
+    +         !           :     |         3 dispatch_async  (in libdispatch.dylib) + 56
+    +         !           :     |           3 _dispatch_Block_copy  (in libdispatch.dylib) + 32
+    +         !           :     |             3 _Block_copy  (in libsystem_blocks.dylib) + 84
+    +         !           :     |               3 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 116
+    +         !           :     6 _dispatch_block_invoke_direct  (in libdispatch.dylib) + 516
+    +         !           :       6 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +         !           :         6 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +         !           :           6 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +         !           :             6 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +         !           7 __64-[OSLaunchdJob _setupMonitorSourceWithPort:onQueue:withHandler:]_block_invoke.88  (in AppServerSupport) + 364
+    +         !             7 +[OSLaunchdJob jobInfoFromMessage:]  (in AppServerSupport) + 512
+    +         !               7 +[NSString stringWithFormat:]  (in Foundation) + 68
+    +         !                 7 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +         !                   7 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 184
+    +         !                     7 __CFStringAppendFormatCore  (in CoreFoundation) + 7992
+    +         !                       7 __CFStringAppendBytes  (in CoreFoundation) + 628
+    +         !                         7 __CFStringChangeSizeMultiple  (in CoreFoundation) + 708
+    +         !                           7 __CFStrAllocateMutableContents  (in CoreFoundation) + 108
+    +         !                             7 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 452
+    +         35 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           35 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +             35 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +               35 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    +                 35 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    +                   35 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    +                     35 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    +                       35 __29-[RBConnectionListener start]_block_invoke.30  (in RunningBoard) + 352
+    +                         35 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 2932
+    +                           35 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +                             35 __36-[RBConnectionClient handleMessage:]_block_invoke_3  (in RunningBoard) + 464
+    +                               35 -[RBConnectionClient acquireAssertionForDescriptor:withReply:]  (in RunningBoard) + 88
+    +                                 35 -[RBConnectionClient _trackTargetProcessForDescriptor:]  (in RunningBoard) + 80
+    +                                   35 -[RBProcessManager processForIdentifier:]  (in RunningBoard) + 64
+    +                                     35 -[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]  (in RunningBoard) + 488
+    +                                       35 -[RBProcessManager _executeLifecycleEventForIdentity:sync:withBlock:]  (in RunningBoard) + 108
+    +                                         35 _dispatch_async_and_wait_f  (in libdispatch.dylib) + 104
+    +                                           35 _dispatch_async_and_wait_invoke_and_complete_recurse  (in libdispatch.dylib) + 272
+    +                                             35 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                                               35 __76-[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]_block_invoke  (in RunningBoard) + 100
+    +                                                 15 -[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]  (in RunningBoard) + 1972
+    +                                                 : 15 -[RBLaunchdJobManager invokeOnProcessDeath:handler:onQueue:]  (in RunningBoard) + 572
+    +                                                 :   9 +[OSLaunchdJob copyJobWithPid:]  (in AppServerSupport) + 256
+    +                                                 :   | 9 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +                                                 :   |   9 _os_log  (in libsystem_trace.dylib) + 160
+    +                                                 :   |     9 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 800
+    +                                                 :   |       9 os_log_fmt_flatten  (in libsystem_trace.dylib) + 1656
+    +                                                 :   |         9 _os_log_fmt_flatten_object_impl  (in libsystem_trace.dylib) + 184
+    +                                                 :   |           9 _os_log_fmt_flatten_NSCF  (in libsystem_trace.dylib) + 64
+    +                                                 :   |             9 _NS_os_log_callback  (in Foundation) + 280
+    +                                                 :   |               9 -[OSLaunchdJob description]  (in AppServerSupport) + 96
+    +                                                 :   |                 9 -[NSString initWithFormat:]  (in Foundation) + 52
+    +                                                 :   |                   6 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +                                                 :   |                   + 5 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 184
+    +                                                 :   |                   + ! 5 __CFStringAppendFormatCore  (in CoreFoundation) + 9872
+    +                                                 :   |                   + !   5 __CFSTRING_IS_CALLING_OUT_TO_AN_OBJECT_FORMAT_ARGUMENT_WITH_LOCALE__  (in CoreFoundation) + 28
+    +                                                 :   |                   + !     5 _NSDescriptionWithLocaleFunc  (in Foundation) + 80
+    +                                                 :   |                   + !       5 objc_msgSend  (in libobjcMsgSend.dylib) + 68
+    +                                                 :   |                   + 1 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 256
+    +                                                 :   |                   +   1 _CFRelease  (in CoreFoundation) + 1008
+    +                                                 :   |                   +     1 objc_destructInstance  (in libobjc.A.dylib) + 44
+    +                                                 :   |                   +       1 objc_destructInstance_nonnull_realized(objc_object*)  (in libobjc.A.dylib) + 76
+    +                                                 :   |                   3 -[NSPlaceholderString initWithFormat:locale:arguments:]  (in Foundation) + 48
+    +                                                 :   |                     3 -[NSString(_NSOriginalAttributedString) __baseAttributedString]  (in Foundation) + 0
+    +                                                 :   6 +[OSLaunchdJob copyJobWithPid:]  (in AppServerSupport) + 100
+    +                                                 :     6 _xpc_interface_routine  (in libxpc.dylib) + 248
+    +                                                 :       6 _xpc_pipe_routine  (in libxpc.dylib) + 420
+    +                                                 :         6 _xpc_pipe_mach_msg  (in libxpc.dylib) + 56
+    +                                                 :           6 mach_msg  (in libsystem_kernel.dylib) + 24
+    +                                                 :             6 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    +                                                 :               6 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +                                                 :                 6 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    +                                                 14 -[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]  (in RunningBoard) + 1160
+    +                                                 : 10 -[RBProcess _initWithInstance:auditToken:bundleProperties:jetsamProperties:initialState:hostProcess:properties:systemPreventsIdleSleep:cache:]  (in RunningBoard) + 988
+    +                                                 : | 6 -[RBSProcessHandle initWithInstance:auditToken:bundleData:manageFlags:beforeTranslocationBundlePath:executablePath:cache:]  (in RunningBoardServices) + 604
+    +                                                 : | + 6 -[RBSXPCCoder _finishCoding]  (in RunningBoardServices) + 52
+    +                                                 : | +   6 -[NSKeyedArchiver encodedData]  (in Foundation) + 124
+    +                                                 : | +     6 -[NSKeyedArchiver finishEncoding]  (in Foundation) + 676
+    +                                                 : | +       6 __CFBinaryPlistWriteOrPresize  (in CoreFoundation) + 300
+    +                                                 : | +         6 _flattenPlist  (in CoreFoundation) + 688
+    +                                                 : | +           6 _flattenPlist  (in CoreFoundation) + 804
+    +                                                 : | +             6 _flattenPlist  (in CoreFoundation) + 136
+    +                                                 : | +               6 CFBasicHashAddValue  (in CoreFoundation) + 268
+    +                                                 : | +                 6 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 216
+    +                                                 : | 4 -[RBSProcessHandle initWithInstance:auditToken:bundleData:manageFlags:beforeTranslocationBundlePath:executablePath:cache:]  (in RunningBoardServices) + 560
+    +                                                 : |   4 +[RBSProcessHandle _cacheHandle:]  (in RunningBoardServices) + 472
+    +                                                 : |     4 -[RBSProcessHandle _keepAlive]  (in RunningBoardServices) + 172
+    +                                                 : |       4 _dispatch_lane_resume  (in libdispatch.dylib) + 0
+    +                                                 : 4 -[RBProcess _initWithInstance:auditToken:bundleProperties:jetsamProperties:initialState:hostProcess:properties:systemPreventsIdleSleep:cache:]  (in RunningBoard) + 836
+    +                                                 :   4 -[RBBundleProperties usesSocketMonitoring]  (in RunningBoard) + 20
+    +                                                 :     4 -[RBBundleProperties _bundleProperties]  (in RunningBoard) + 40
+    +                                                 :       4 -[RBBundleProperties _xpcBundleProperties]  (in RunningBoard) + 48
+    +                                                 :         4 -[RBBundlePropertiesBSXPCProvider propertiesForIdentifier:]  (in RunningBoard) + 104
+    +                                                 :           3 -[RBXPCBundleProperties initWithPID:]  (in RunningBoard) + 132
+    +                                                 :           + 3 xpc_bundle_get_executable_path  (in libxpc.dylib) + 24
+    +                                                 :           +   3 _xpc_bundle_resolve  (in libxpc.dylib) + 124
+    +                                                 :           +     3 _dispatch_once_callout  (in libdispatch.dylib) + 32
+    +                                                 :           +       3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                                                 :           +         3 ___xpc_bundle_resolve_block_invoke  (in libxpc.dylib) + 68
+    +                                                 :           +           3 _xpc_bundle_resolve_sync  (in libxpc.dylib) + 728
+    +                                                 :           +             3 _xpc_bundle_resolve_executable  (in libxpc.dylib) + 144
+    +                                                 :           +               3 _xpc_resolve_real_path  (in libxpc.dylib) + 48
+    +                                                 :           +                 3 dyld4::APIs::_dyld_shared_cache_real_path(char const*)  (in dyld) + 40
+    +                                                 :           +                   3 dyld4::ProcessConfig::canonicalDylibPathInCache(char const*) const  (in dyld) + 76
+    +                                                 :           +                     3 dyld4::SyscallDelegate::realpath(char const*, char*) const  (in dyld) + 68
+    +                                                 :           +                       3 dyld4::open(char const*, int, int)  (in dyld) + 52
+    +                                                 :           +                         3 open_with_subsystem  (in dyld) + 60
+    +                                                 :           +                           3 open  (in dyld) + 40
+    +                                                 :           +                             3 __open  (in dyld) + 8
+    +                                                 :           1 -[RBXPCBundleProperties initWithPID:]  (in RunningBoard) + 188
+    +                                                 :             1 -[RBXPCBundleProperties initWithPID:].cold.1  (in RunningBoard) + 648
+    +                                                 :               1 -[__NSDictionaryI dealloc]  (in CoreFoundation) + 168
+    +                                                 :                 1 _CFRelease  (in CoreFoundation) + 1212
+    +                                                 :                   1 _xzm_free_pac  (in libsystem_malloc.dylib) + 512
+    +                                                 6 -[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]  (in RunningBoard) + 1756
+    +                                                   6 -[RBDaemon processManager:didAddProcess:withState:]  (in RunningBoard) + 68
+    +                                                     6 -[RBAssertionManager processDidLaunch:]  (in RunningBoard) + 736
+    +                                                       4 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    +                                                       | 4 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    +                                                       |   4 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    +                                                       |     4 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +                                                       |       4 kevent_id  (in libsystem_kernel.dylib) + 8
+    +                                                       2 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    +                                                         2 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 88
+    +                                                           2 _dispatch_sync_complete_recurse  (in libdispatch.dylib) + 80
+    +                                                             2 _dispatch_event_loop_end_ownership  (in libdispatch.dylib) + 336
+    +                                                               2 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +                                                                 2 kevent_id  (in libsystem_kernel.dylib) + 8
+    83 Thread_<multiple>   DispatchQueue_66: RBProcessMonitorObserver:[osservice<com.apple.coreservices.launchservicesd>:665]  (serial)
+    + 83 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   83 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     83 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       83 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         83 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           83 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             81 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +             ! 81 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +             !   81 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +             !     78 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +             !     : 78 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +             !     3 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 220
+    +             2 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               2 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 2 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+    +                   2 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 204
+    +                     2 -[RBSProcessState process]  (in RunningBoardServices) + 0
+    56 Thread_<multiple>   DispatchQueue_42: RBAssertionManager  (serial)
+    + 56 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   56 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     56 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       56 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         56 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1964
+    +           56 <deduplicated_symbol>  (in libdispatch.dylib) + 32
+    +             56 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +               56 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +                 56 __56-[RBAssertionManager commitBatchWithContext:completion:]_block_invoke.58  (in RunningBoard) + 68
+    +                   28 -[RBAssertionManager _acquireAssertions:invalidateIdentifiers:forOriginatorProcess:completionPolicy:acquisitionErrorsByIndex:completeStage:]  (in RunningBoard) + 2596
+    +                   ! 28 -[RBAssertionManager _lock_updateStatesDueToChangingAssertions:invalidatedAssertions:]  (in RunningBoard) + 280
+    +                   !   28 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +                   !     13 __86-[RBAssertionManager _lock_updateStatesDueToChangingAssertions:invalidatedAssertions:]_block_invoke  (in RunningBoard) + 192
+    +                   !     : 13 -[RBAssertionStateResolver resolveForAssertions:]  (in RunningBoard) + 176
+    +                   !     :   13 -[RBAssertionResolutionContext resolve]  (in RunningBoard) + 176
+    +                   !     :     13 -[RBAssertionResolutionContext _updateStatesForAssertion:]  (in RunningBoard) + 696
+    +                   !     :       13 -[RBAssertionResolutionContext _resolveProcessStateForTarget:ofType:viaAssertion:]  (in RunningBoard) + 260
+    +                   !     :         13 -[RBMutableProcessState unionState:]  (in RunningBoard) + 700
+    +                   !     :           13 -[RBMutableInheritanceCollection _initWithCollection:]  (in RunningBoard) + 308
+    +                   !     :             13 -[NSCountedSet initWithCapacity:]  (in Foundation) + 52
+    +                   !     :               13 CFBagCreateMutable  (in CoreFoundation) + 24
+    +                   !     :                 13 __CFBagCreateGeneric  (in CoreFoundation) + 104
+    +                   !     :                   13 CFBasicHashCreate  (in CoreFoundation) + 536
+    +                   !     :                     13 CFBasicHashGetPtrIndex  (in CoreFoundation) + 88
+    +                   !     9 __86-[RBAssertionManager _lock_updateStatesDueToChangingAssertions:invalidatedAssertions:]_block_invoke  (in RunningBoard) + 1200
+    +                   !     : 9 -[RBAssertionManagerEventQueue updateEventsForAssertions:]  (in RunningBoard) + 128
+    +                   !     :   9 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    +                   !     :     9 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +                   !     :       9 kevent_id  (in libsystem_kernel.dylib) + 8
+    +                   !     6 __86-[RBAssertionManager _lock_updateStatesDueToChangingAssertions:invalidatedAssertions:]_block_invoke  (in RunningBoard) + 1232
+    +                   !       6 _objc_rootDealloc  (in libobjc.A.dylib) + 60
+    +                   19 -[RBAssertionManager _acquireAssertions:invalidateIdentifiers:forOriginatorProcess:completionPolicy:acquisitionErrorsByIndex:completeStage:]  (in RunningBoard) + 1424
+    +                   ! 19 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +                   !   19 _os_log  (in libsystem_trace.dylib) + 160
+    +                   !     19 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 4684
+    +                   8 -[RBAssertionManager _acquireAssertions:invalidateIdentifiers:forOriginatorProcess:completionPolicy:acquisitionErrorsByIndex:completeStage:]  (in RunningBoard) + 2652
+    +                   ! 8 -[RBAssertionManager _lock_finalizeRemovingAssertions:]  (in RunningBoard) + 152
+    +                   !   8 -[RBAssertionManager _lock_removeAssertion:]  (in RunningBoard) + 128
+    +                   !     8 -[RBStateCaptureManager removeItem:]  (in RunningBoard) + 128
+    +                   !       8 _dispatch_workloop_wakeup  (in libdispatch.dylib) + 244
+    +                   !         8 _dispatch_workloop_wakeup.cold.2  (in libdispatch.dylib) + 40
+    +                   !           8 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    +                   !             8 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +                   !               8 kevent_id  (in libsystem_kernel.dylib) + 8
+    +                   1 -[RBAssertionManager _acquireAssertions:invalidateIdentifiers:forOriginatorProcess:completionPolicy:acquisitionErrorsByIndex:completeStage:]  (in RunningBoard) + 2908
+    +                     1 _os_unfair_lock_unlock_slow  (in libsystem_platform.dylib) + 56
+    +                       1 __ulock_wake  (in libsystem_kernel.dylib) + 8
+    56 Thread_<multiple>   DispatchQueue_44: RBAssertionManagerEventQueue  (serial)
+    + 56 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   56 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     56 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       56 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         56 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           56 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             49 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +             ! 49 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +             !   49 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +             !     49 __58-[RBAssertionManagerEventQueue updateEventsForAssertions:]_block_invoke  (in RunningBoard) + 136
+    +             !       49 -[RBEventQueue batchModify:]  (in RunningBoard) + 136
+    +             !         49 __58-[RBAssertionManagerEventQueue updateEventsForAssertions:]_block_invoke_2  (in RunningBoard) + 232
+    +             !           49 -[RBAssertionManagerEventQueue _queue_updateEventsForAssertion:]  (in RunningBoard) + 128
+    +             !             49 -[RBAssertionManagerEventQueue _queue_enqueueEventsForAssertion:]  (in RunningBoard) + 204
+    +             !               49 -[RBEventQueue batchModify:]  (in RunningBoard) + 76
+    +             !                 49 __65-[RBAssertionManagerEventQueue _queue_enqueueEventsForAssertion:]_block_invoke  (in RunningBoard) + 48
+    +             !                   49 -[RBAssertionManager eventQueue:startTimeForAssertion:]  (in RunningBoard) + 44
+    +             !                     49 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 172
+    +             !                       49 __ulock_wait2  (in libsystem_kernel.dylib) + 8
+    +             7 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +               7 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +                 7 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +                   7 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +                     7 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    53 Thread_9   DispatchQueue_97: RBProcessMonitorObserver:[osservice<com.apple.airportd>:772]  (serial)
+    + 53 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   53 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     53 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       53 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         53 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           53 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             42 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +             ! 42 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +             !   42 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +             !     42 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +             !       42 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +             11 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               11 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 11 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+    +                   11 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 392
+    +                     5 -[NSDictionary allValues]  (in CoreFoundation) + 104
+    +                     : 5 _CFCreateArrayStorage  (in CoreFoundation) + 52
+    +                     3 -[NSDictionary allValues]  (in CoreFoundation) + 192
+    +                     : 3 __NSArrayI_transferNew  (in CoreFoundation) + 48
+    +                     :   3 __CFAllocateObject  (in CoreFoundation) + 20
+    +                     :     3 class_createInstance  (in libobjc.A.dylib) + 76
+    +                     :       3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 472
+    +                     3 -[NSDictionary allValues]  (in CoreFoundation) + 228
+    +                       3 objc_autorelease  (in libobjc.A.dylib) + 4
+    32 Thread_9   DispatchQueue_4130160: RBProcessMonitorObserver:[osservice<com.apple.dataaccess.dataaccessd(501)>:95624]  (serial)
+    + 32 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   32 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     32 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       32 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         32 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           32 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             32 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +               32 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +                 32 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +                   32 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +                     32 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    27 Thread_<multiple>   DispatchQueue_26: RBStateCaptureManager  (serial)
+    + 27 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   27 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     27 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       27 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         27 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           27 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             25 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +             ! 25 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +             !   25 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +             !     25 __33-[RBStateCaptureManager addItem:]_block_invoke  (in RunningBoard) + 48
+    +             !       13 -[RBSStateCaptureSet addItem:]  (in RunningBoard) + 72
+    +             !       : 13 -[RBConnectionClient description]  (in RunningBoard) + 116
+    +             !       :   13 -[NSString initWithFormat:]  (in Foundation) + 52
+    +             !       :     13 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +             !       :       13 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 184
+    +             !       :         13 __CFStringAppendFormatCore  (in CoreFoundation) + 9872
+    +             !       :           13 __CFSTRING_IS_CALLING_OUT_TO_AN_OBJECT_FORMAT_ARGUMENT_WITH_LOCALE__  (in CoreFoundation) + 28
+    +             !       :             13 _NSDescriptionWithLocaleFunc  (in Foundation) + 80
+    +             !       :               13 -[RBSProcessIdentifier description]  (in RunningBoardServices) + 72
+    +             !       :                 13 -[NSString initWithFormat:]  (in Foundation) + 52
+    +             !       :                   13 _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+    +             !       :                     13 _CFStringCreateWithFormatAndArgumentsReturningMetadata  (in CoreFoundation) + 184
+    +             !       :                       13 __CFStringAppendFormatCore  (in CoreFoundation) + 9372
+    +             !       :                         13 snprintf_l  (in libsystem_c.dylib) + 32
+    +             !       :                           13 _vsnprintf  (in libsystem_c.dylib) + 212
+    +             !       :                             13 __v2printf  (in libsystem_c.dylib) + 428
+    +             !       12 -[RBSStateCaptureSet addItem:]  (in RunningBoard) + 212
+    +             !         12 objc_msgSend  (in libobjcMsgSend20.dylib) + 8
+    +             2 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +               2 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +                 2 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +                   2 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +                     2 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    19 Thread_<multiple>   DispatchQueue_53: RBProcessMonitor  (serial)
+    + 19 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   19 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     19 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       19 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         19 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +           10 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +           ! 10 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +           !   6 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +           !   4 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +           !     4 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +           !       4 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +           5 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 148,728  [,]
+    +           3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +           ! 3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +           !   3 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +           !     3 __43-[RBProcessMonitor didUpdateProcessStates:]_block_invoke  (in RunningBoard) + 228
+    +           !       3 -[RBProcessMonitor _queue_updateServerState:forProcess:force:]  (in RunningBoard) + 920
+    +           !         3 -[RBProcessMonitor _queue_publishState:forIdentity:]  (in RunningBoard) + 356
+    +           !           3 -[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]  (in RunningBoard) + 140
+    +           !             3 RBSDispatchAsyncWithQoS  (in RunningBoardServices) + 60
+    +           !               3 dispatch_block_create_with_qos_class  (in libdispatch.dylib) + 192
+    +           !                 3 _dispatch_block_create  (in libdispatch.dylib) + 172
+    +           !                   3 _dispatch_Block_copy  (in libdispatch.dylib) + 32
+    +           !                     3 _Block_copy  (in libsystem_blocks.dylib) + 420
+    +           !                       3 _call_copy_helpers_excp  (in libsystem_blocks.dylib) + 80
+    +           !                         3 __copy_helper_block_8_32c35_ZTS29dispatch_block_private_data_s  (in libdispatch.dylib) + 120
+    +           !                           3 _dispatch_group_create_and_enter  (in libdispatch.dylib) + 28
+    +           !                             3 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    +           !                               3 class_createInstance  (in libobjc.A.dylib) + 76
+    +           !                                 3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 512
+    +           1 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +             1 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    +               1 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    +                 1 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    +                   1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                     1 -[RBProcessMonitor _queue_unsuppressUpdatesForIdentity:]  (in RunningBoard) + 284
+    +                       1 -[RBProcessMonitor _queue_publishState:forIdentity:]  (in RunningBoard) + 356
+    +                         1 -[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]  (in RunningBoard) + 140
+    +                           1 RBSDispatchAsyncWithQoS  (in RunningBoardServices) + 60
+    +                             1 dispatch_block_create_with_qos_class  (in libdispatch.dylib) + 192
+    +                               1 _dispatch_block_create  (in libdispatch.dylib) + 172
+    +                                 1 _dispatch_Block_copy  (in libdispatch.dylib) + 32
+    +                                   1 _Block_copy  (in libsystem_blocks.dylib) + 420
+    +                                     1 _call_copy_helpers_excp  (in libsystem_blocks.dylib) + 80
+    +                                       1 __copy_helper_block_8_32c35_ZTS29dispatch_block_private_data_s  (in libdispatch.dylib) + 120
+    +                                         1 _dispatch_group_create_and_enter  (in libdispatch.dylib) + 28
+    +                                           1 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    +                                             1 class_createInstance  (in libobjc.A.dylib) + 76
+    +                                               1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 244
+    16 Thread_<multiple>   DispatchQueue_24: com.apple.runningboardservices.background-workloop  (serial)
+    + 16 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   16 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     16 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       16 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         12 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1964
+    +         ! 12 <deduplicated_symbol>  (in libdispatch.dylib) + 32
+    +         !   12 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +         !     12 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +         !       12 __70-[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]_block_invoke  (in RunningBoard) + 24
+    +         !         12 -[RBEntitlementManager entitlementsForProcess:]  (in RunningBoard) + 264
+    +         !           12 -[RBEntitlementManager _entitlementsForProcess:]  (in RunningBoard) + 500
+    +         !             10 -[__NSSetI enumerateObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 204,0  [,]
+    +         !             2 -[__NSSetI enumerateObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 188
+    +         !               2 __NSSET_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 24
+    +         !                 2 __48-[RBEntitlementManager _entitlementsForProcess:]_block_invoke  (in RunningBoard) + 48
+    +         !                   2 -[RBEntitlementManager _secTask:hasEntitlement:]  (in RunningBoard) + 56
+    +         !                     2 SecTaskCopyValueForEntitlement  (in Security) + 76
+    +         !                       2 SecTaskLoadEntitlements  (in Security) + 108
+    +         !                         2 audit_token_to_au32  (in libbsm.0.dylib) + 0
+    +         2 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1392
+    +         ! 2 <deduplicated_symbol>  (in libdispatch.dylib) + 36
+    +         !   2 _dispatch_event_loop_drain  (in libdispatch.dylib) + 368
+    +         !     2 _dispatch_kq_drain  (in libdispatch.dylib) + 164
+    +         !       2 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         !         2 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         2 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           2 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    +             2 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    +               1 _dispatch_continuation_pop  (in libdispatch.dylib) + 516
+    +               : 1 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +               :   1 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +               :     1 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +               :       1 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +               1 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    +                 1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                   1 -[RBAssertionManager _removeInvalidAssertions]  (in RunningBoard) + 36
+    +                     1 -[RBAssertionManager _lock_removeInvalidAssertions]  (in RunningBoard) + 152
+    +                       1 -[RBAssertionManager _lock_removeAssertions:andUpdateChangedAssertions:]  (in RunningBoard) + 204
+    +                         1 -[RBAssertionManager _lock_finalizeRemovingAssertions:]  (in RunningBoard) + 152
+    +                           1 -[RBAssertionManager _lock_removeAssertion:]  (in RunningBoard) + 60
+    +                             1 -[RBAssertionCollection removeAssertion:]  (in RunningBoard) + 364
+    +                               1 -[RBProcess isSystem]  (in RunningBoard) + 0
+    16 Thread_5   DispatchQueue_54: com.apple.runningboard.listener  (serial)
+    + 16 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   16 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     16 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       16 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         16 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +           16 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +             16 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +               16 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +                 16 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    +                   16 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    +                     15 _xpc_connection_mach_event  (in libxpc.dylib) + 2356
+    +                     ! 15 _dispatch_lane_resume_activate  (in libdispatch.dylib) + 104
+    +                     !   15 _dispatch_mach_activate  (in libdispatch.dylib) + 72
+    +                     !     15 _dispatch_mach_install  (in libdispatch.dylib) + 168
+    +                     !       15 _dispatch_kq_unote_update  (in libdispatch.dylib) + 332
+    +                     !         15 _dispatch_kq_drain  (in libdispatch.dylib) + 272
+    +                     !           15 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +                     !             15 kevent_id  (in libsystem_kernel.dylib) + 8
+    +                     1 _xpc_connection_mach_event  (in libxpc.dylib) + 2264
+    +                       1 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    +                         1 __29-[RBConnectionListener start]_block_invoke  (in RunningBoard) + 248
+    +                           1 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +                             1 __29-[RBConnectionListener start]_block_invoke_2  (in RunningBoard) + 548
+    +                               1 -[RBConnectionClient initWithContext:listener:process:connection:]  (in RunningBoard) + 612
+    +                                 1 -[RBEntitlementManager entitlementsForProcess:]  (in RunningBoard) + 264
+    +                                   1 -[RBEntitlementManager _entitlementsForProcess:]  (in RunningBoard) + 500
+    +                                     1 -[__NSSetI enumerateObjectsWithOptions:usingBlock:]  (in CoreFoundation) + 188
+    +                                       1 __NSSET_IS_CALLING_OUT_TO_A_BLOCK__  (in CoreFoundation) + 24
+    +                                         1 __48-[RBEntitlementManager _entitlementsForProcess:]_block_invoke  (in RunningBoard) + 48
+    +                                           1 -[RBEntitlementManager _secTask:hasEntitlement:]  (in RunningBoard) + 56
+    +                                             1 SecTaskCopyValueForEntitlement  (in Security) + 76
+    +                                               1 SecTaskLoadEntitlements  (in Security) + 748
+    +                                                 1 SecCEContextFromCFData  (in Security) + 80
+    +                                                   1 CEValidate  (in libCoreEntitlements.dylib) + 48
+    +                                                     1 CEValidateWithOptions  (in libCoreEntitlements.dylib) + 156
+    +                                                       1 ccder_blob_decode_tl_internal  (in libcorecrypto.dylib) + 56
+    +                                                         1 ccder_blob_decode_tag  (in libcorecrypto.dylib) + 0
+    15 Thread_9   DispatchQueue_531: RBProcessMonitorObserver:[osservice<com.apple.FileCoordination>:1251]  (serial)
+    + 15 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   15 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     15 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       15 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         15 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           15 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             12 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +             ! 12 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +             !   12 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +             !     12 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +             !       12 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +             3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 3 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+    +                   3 __50-[RBProcessMonitorObserver didObserveProcessExit:]_block_invoke  (in RunningBoard) + 128
+    +                     3 -[NSDictionary allValues]  (in CoreFoundation) + 128
+    +                       3 -[__NSDictionaryM getObjects:andKeys:count:]  (in CoreFoundation) + 172
+    14 Thread_6   DispatchQueue_73: RBProcessManagerStateApplicator  (serial)
+    + 14 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   14 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     14 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       14 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         14 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           14 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             14 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               14 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 14 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +                   14 __63-[RBDaemon assertionManager:didUpdateProcessStates:completion:]_block_invoke  (in RunningBoard) + 156
+    +                     6 -[RBConnectionClient didUpdateProcessStates:]  (in RunningBoard) + 48
+    +                     ! 3 -[__NSDictionaryM objectForKeyedSubscript:]  (in CoreFoundation) + 164
+    +                     ! : 3 -[RBSProcessIdentity isEqual:]  (in RunningBoardServices) + 4
+    +                     ! 3 -[__NSDictionaryM objectForKeyedSubscript:]  (in CoreFoundation) + 108
+    +                     4 objc_claimAutoreleasedReturnValue  (in libobjc.A.dylib) + 116
+    +                     3 -[__NSDictionaryM objectForKeyedSubscript:]  (in CoreFoundation) + 264
+    +                     1 -[RBConnectionClient didUpdateProcessStates:]  (in RunningBoard) + 12
+    13 Thread_9   DispatchQueue_4130336: RBProcessMonitorObserver:[osservice<com.apple.studentd(501)>:95580]  (serial)
+    + 13 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   13 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     13 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       13 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         13 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           13 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             7 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +             ! 7 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +             !   7 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +             !     7 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +             !       7 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +             6 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               6 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 6 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 96
+    7 Thread_9   DispatchQueue_2186222: RBProcessMonitorObserver:[osservice<com.apple.MenuBarAgent(501)>:5864]  (serial)
+    + 7 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   7 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     7 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       7 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         7 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           7 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             7 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               7 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 5 _Block_release  (in libsystem_blocks.dylib) + 236
+    +                 ! 5 _call_dispose_helpers_excp  (in libsystem_blocks.dylib) + 48
+    +                 !   5 __destroy_helper_block_8_32c35_ZTS29dispatch_block_private_data_s  (in libdispatch.dylib) + 68
+    +                 !     5 -[OS_dispatch_object dealloc]  (in libdispatch.dylib) + 0
+    +                 2 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+    +                   2 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 80
+    +                     2 -[__NSDictionaryM count]  (in CoreFoundation) + 0
+    7 Thread_9   DispatchQueue_196: RBProcessMonitorObserver:[osservice<com.apple.modelmanagerd(301)>:888]  (serial)
+    + 7 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   7 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     7 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       7 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         7 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           7 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             7 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               7 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 7 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+    +                   7 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 504
+    +                     7 -[RBSProcessMonitorConfiguration matchesProcess:]  (in RunningBoardServices) + 216
+    +                       7 -[RBSProcessIdentifiersPredicate matchesProcess:]  (in RunningBoardServices) + 48
+    +                         6 -[RBSProcessHandle instance]  (in RunningBoardServices) + 68
+    +                         ! 6 objc_claimAutoreleasedReturnValue  (in libobjc.A.dylib) + 52
+    +                         1 -[RBSProcessHandle instance]  (in RunningBoardServices) + 64
+    +                           1 +[RBSProcessIdentifier identifierWithPid:]  (in RunningBoardServices) + 40
+    +                             1 -[RBSProcessIdentifier initWithPid:]  (in RunningBoardServices) + 92
+    +                               1 +[NSNumber numberWithInt:]  (in Foundation) + 48
+    5 Thread_<multiple>   DispatchQueue_4132716: com.apple.runningboard.process-manager.osservice<com.apple.DiagnosticsReporter(501)>  (serial)
+    + 5 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   5 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     5 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       5 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         3 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +         ! 3 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +         !   3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +         !     3 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    +         !       3 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    +         !         3 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    +         !           3 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    +         !             3 __29-[RBConnectionListener start]_block_invoke.30  (in RunningBoard) + 352
+    +         !               3 -[RBConnectionClient handleMessage:]  (in RunningBoard) + 2932
+    +         !                 3 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    +         !                   3 __36-[RBConnectionClient handleMessage:]_block_invoke_3  (in RunningBoard) + 464
+    +         !                     3 -[RBConnectionClient acquireAssertionForDescriptor:withReply:]  (in RunningBoard) + 88
+    +         !                       3 -[RBConnectionClient _trackTargetProcessForDescriptor:]  (in RunningBoard) + 80
+    +         !                         3 -[RBProcessManager processForIdentifier:]  (in RunningBoard) + 64
+    +         !                           3 -[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]  (in RunningBoard) + 488
+    +         !                             3 -[RBProcessManager _executeLifecycleEventForIdentity:sync:withBlock:]  (in RunningBoard) + 108
+    +         !                               3 _dispatch_async_and_wait_f  (in libdispatch.dylib) + 104
+    +         !                                 3 _dispatch_async_and_wait_invoke_and_complete_recurse  (in libdispatch.dylib) + 272
+    +         !                                   3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +         !                                     3 __76-[RBProcessManager _processForIdentifier:withAuditToken:forceStartTracking:]_block_invoke  (in RunningBoard) + 100
+    +         !                                       2 -[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]  (in RunningBoard) + 1160
+    +         !                                       : 1 -[RBProcess _initWithInstance:auditToken:bundleProperties:jetsamProperties:initialState:hostProcess:properties:systemPreventsIdleSleep:cache:]  (in RunningBoard) + 836
+    +         !                                       : | 1 -[RBBundleProperties usesSocketMonitoring]  (in RunningBoard) + 20
+    +         !                                       : |   1 -[RBBundleProperties _bundleProperties]  (in RunningBoard) + 40
+    +         !                                       : |     1 -[RBBundleProperties _xpcBundleProperties]  (in RunningBoard) + 48
+    +         !                                       : |       1 -[RBBundlePropertiesBSXPCProvider propertiesForIdentifier:]  (in RunningBoard) + 104
+    +         !                                       : |         1 -[RBXPCBundleProperties initWithPID:]  (in RunningBoard) + 132
+    +         !                                       : |           1 xpc_bundle_get_executable_path  (in libxpc.dylib) + 24
+    +         !                                       : |             1 _xpc_bundle_resolve  (in libxpc.dylib) + 124
+    +         !                                       : |               1 _dispatch_once_callout  (in libdispatch.dylib) + 32
+    +         !                                       : |                 1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +         !                                       : |                   1 ___xpc_bundle_resolve_block_invoke  (in libxpc.dylib) + 68
+    +         !                                       : |                     1 _xpc_bundle_resolve_sync  (in libxpc.dylib) + 532
+    +         !                                       : |                       1 open  (in libsystem_kernel.dylib) + 64
+    +         !                                       : |                         1 __open  (in libsystem_kernel.dylib) + 8
+    +         !                                       : 1 -[RBProcess _initWithInstance:auditToken:bundleProperties:jetsamProperties:initialState:hostProcess:properties:systemPreventsIdleSleep:cache:]  (in RunningBoard) + 988
+    +         !                                       :   1 -[RBSProcessHandle initWithInstance:auditToken:bundleData:manageFlags:beforeTranslocationBundlePath:executablePath:cache:]  (in RunningBoardServices) + 560
+    +         !                                       :     1 +[RBSProcessHandle _cacheHandle:]  (in RunningBoardServices) + 472
+    +         !                                       :       1 -[RBSProcessHandle _keepAlive]  (in RunningBoardServices) + 172
+    +         !                                       :         1 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    +         !                                       :           1 _dispatch_kq_poll  (in libdispatch.dylib) + 220
+    +         !                                       :             1 kevent_id  (in libsystem_kernel.dylib) + 8
+    +         !                                       1 -[RBProcessManager _lifecycleQueue_addProcessWithInstance:properties:]  (in RunningBoard) + 1756
+    +         !                                         1 -[RBDaemon processManager:didAddProcess:withState:]  (in RunningBoard) + 80
+    +         !                                           1 -[RBPowerAssertionManager addProcess:]  (in RunningBoard) + 0
+    +         2 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +           2 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +             2 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    +               2 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    +                 2 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    +                   2 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                     1 __64-[OSLaunchdJob _setupMonitorSourceWithPort:onQueue:withHandler:]_block_invoke.88  (in AppServerSupport) + 364
+    +                     : 1 +[OSLaunchdJob jobInfoFromMessage:]  (in AppServerSupport) + 236
+    +                     :   1 _xpc_dictionary_look_up  (in libxpc.dylib) + 140
+    +                     :     1 _xpc_dictionary_apply_wire_f  (in libxpc.dylib) + 144
+    +                     :       1 _xpc_graph_deserializer_read_string  (in libxpc.dylib) + 40
+    +                     :         1 _platform_strnlen  (in libsystem_platform.dylib) + 28
+    +                     1 __64-[OSLaunchdJob _setupMonitorSourceWithPort:onQueue:withHandler:]_block_invoke.88  (in AppServerSupport) + 476
+    +                       1 _os_log_impl  (in libsystem_trace.dylib) + 28
+    +                         1 _os_log  (in libsystem_trace.dylib) + 160
+    +                           1 _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 800
+    +                             1 os_log_fmt_flatten  (in libsystem_trace.dylib) + 1656
+    +                               1 _os_log_fmt_flatten_object_impl  (in libsystem_trace.dylib) + 184
+    +                                 1 _os_log_fmt_flatten_NSCF  (in libsystem_trace.dylib) + 64
+    +                                   1 _NS_os_log_callback  (in Foundation) + 708
+    +                                     1 objc_autoreleasePoolPop  (in libobjc.A.dylib) + 244
+    +                                       1 AutoreleasePoolPage::releaseUntil(objc_object**)  (in libobjc.A.dylib) + 204
+    +                                         1 malloc_zone_free  (in libsystem_malloc.dylib) + 108
+    4 Thread_9   DispatchQueue_2185483: RBProcessMonitorObserver:[osservice<com.apple.WindowServer(88)>:5663]  (serial)
+    + 4 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   4 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     4 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       4 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         4 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           4 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             4 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               4 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 4 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+    +                   3 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 948
+    +                   ! 3 ???  (in <unknown binary>)
+    +                   1 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 204
+    +                     1 -[RBSProcessState process]  (in RunningBoardServices) + 0
+    3 Thread_9   DispatchQueue_590: RBProcessMonitorObserver:[osservice<com.apple.nearbyd(268)>:1270]  (serial)
+    + 3 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   3 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     3 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       3 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         3 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           3 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +               3 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +                 3 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +                   3 _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+    +                     3 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    3 Thread_9   DispatchQueue_27: RBPowerAssertionManager  (serial)
+    + 3 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   3 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     3 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       3 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         3 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+    +           3 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +             3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +               3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                 3 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +                   3 __38-[RBPowerAssertionManager addProcess:]_block_invoke  (in RunningBoard) + 136
+    +                     3 -[RBPowerAssertionManager _queue_updateProcessAssertion:withState:]  (in RunningBoard) + 204
+    +                       3 -[RBPowerAssertion updateWithAcquisitionHandler:invalidationHander:]  (in RunningBoard) + 92
+    +                         3 ???  (in <unknown binary>)
+    1 Thread_7   DispatchQueue_2186895: RBProcessMonitorObserver:[osservice<com.apple.duetexpertd(501)>:5945]  (serial)
+      1 start_wqthread  (in libsystem_pthread.dylib) + 8
+        1 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+          1 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+            1 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+              1 _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+                1 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+                  1 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+                    1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+                      1 _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+                        1 __66-[RBProcessMonitorObserver processMonitor:didChangeProcessStates:]_block_invoke  (in RunningBoard) + 80
+                          1 objc_msgSend  (in libobjcMsgSend20.dylib) + 0
+
+Total number in stack (recursive counted multiple, when >=5):
+        31       start_wqthread  (in libsystem_pthread.dylib) + 8
+        28       _dispatch_client_callout  (in libdispatch.dylib) + 16
+        24       _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+        24       _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+        24       _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+        21       _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+        20       _dispatch_workloop_invoke  (in libdispatch.dylib) + 1604
+        15       _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+        14       __bsdthread_ctl  (in libsystem_kernel.dylib) + 0
+        14       _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+        14       _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+        14       _pthread_set_properties_self  (in libsystem_pthread.dylib) + 148
+        13       _dispatch_kq_poll  (in libdispatch.dylib) + 220
+        13       kevent_id  (in libsystem_kernel.dylib) + 0
+        10       _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+        10       _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+        9       _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+        9       _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+        8       _os_log  (in libsystem_trace.dylib) + 160
+        8       _os_log_impl  (in libsystem_trace.dylib) + 28
+        7       _CFStringCreateWithFormatAndArgumentsAux2  (in CoreFoundation) + 44
+        7       __workq_kernreturn  (in libsystem_kernel.dylib) + 0
+        7       _dispatch_block_async_invoke2  (in libdispatch.dylib) + 148
+        7       _pthread_wqthread  (in libsystem_pthread.dylib) + 368
+        6       _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+        6       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0
+        5       _dispatch_client_callout4  (in libdispatch.dylib) + 16
+        5       _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+        5       _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+        5       _os_log_fmt_flatten_NSCF  (in libsystem_trace.dylib) + 64
+        5       _os_log_fmt_flatten_object_impl  (in libsystem_trace.dylib) + 184
+        5       _os_log_impl_flatten_and_send  (in libsystem_trace.dylib) + 800
+        5       _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+        5       class_createInstance  (in libobjc.A.dylib) + 76
+        5       mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+        5       mach_msg2_trap  (in libsystem_kernel.dylib) + 0
+        5       objc_msgSend  (in libobjcMsgSend20.dylib) + 0
+        5       os_log_fmt_flatten  (in libsystem_trace.dylib) + 1656
+
+Sort by top of stack, same collapsed (when >= 5):
+        __workq_kernreturn  (in libsystem_kernel.dylib)        10727
+        mach_msg2_trap  (in libsystem_kernel.dylib)        1852
+        __31+[_LSExceptions sharedInstance]_block_invoke_2  (in LaunchServices)        1834
+        __bsdthread_ctl  (in libsystem_kernel.dylib)        1308
+        kevent_id  (in libsystem_kernel.dylib)        117
+        __ulock_wait2  (in libsystem_kernel.dylib)        64
+        objc_msgSend  (in libobjcMsgSend20.dylib)        26
+        start_wqthread  (in libsystem_pthread.dylib)        26
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        24
+        -[__NSDictionaryM objectForKey:]  (in CoreFoundation)        22
+        -[RBSProcessIdentity isEqual:]  (in RunningBoardServices)        20
+        _os_log_impl_flatten_and_send  (in libsystem_trace.dylib)        19
+        objc_claimAutoreleasedReturnValue  (in libobjc.A.dylib)        19
+        objc_autorelease  (in libobjc.A.dylib)        16
+        _xpc_dictionary_apply_f_apply  (in libxpc.dylib)        15
+        -[RBSProcessIdentity copyWithZone:]  (in RunningBoardServices)        14
+        -[__NSCFConstantString release]  (in CoreFoundation)        13
+        CFBasicHashGetPtrIndex  (in CoreFoundation)        13
+        __v2printf  (in libsystem_c.dylib)        13
+        objc_msgSend  (in libobjcMsgSend.dylib)        13
+        -[RBSProcessIdentifier isEqual:]  (in RunningBoardServices)        12
+        -[NSDictionary enumerateKeysAndObjectsUsingBlock:]  (in CoreFoundation)        11
+        -[__NSFrozenDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]  (in CoreFoundation)        11
+        _xzm_free_pac  (in libsystem_malloc.dylib)        11
+        -[NSKeyedArchiver init]  (in Foundation)        10
+        -[__NSSetI enumerateObjectsWithOptions:usingBlock:]  (in CoreFoundation)        10
+        ???  (in <unknown binary>)        9
+        CFRetain  (in CoreFoundation)        9
+        ___CFBasicHashFindBucket_Linear  (in CoreFoundation)        9
+        _kernelrpc_mach_port_destruct_trap  (in libsystem_kernel.dylib)        9
+        -[NSKeyedArchiver finishEncoding]  (in Foundation)        8
+        -[RBProcessMap enumerateWithBlock:]  (in RunningBoard)        8
+        CFBasicHashSetValue  (in CoreFoundation)        8
+        __56-[RBSXPCMessage sendToConnection:replyQueue:completion:]_block_invoke.113  (in RunningBoardServices)        8
+        ___xpc_collection_apply_f_block_invoke_2  (in libxpc.dylib)        8
+        _xpc_is_cyclic_helper  (in libxpc.dylib)        8
+        __persona  (in libsystem_kernel.dylib)        7
+        _dispatch_mach_msg_send  (in libdispatch.dylib)        7
+        objc_release  (in libobjc.A.dylib)        7
+        objc_retain_x28  (in libobjc.A.dylib)        7
+        -[OS_object release]  (in libdispatch.dylib)        6
+        -[__NSArrayM copyWithZone:]  (in CoreFoundation)        6
+        -[__NSDictionaryM objectForKeyedSubscript:]  (in CoreFoundation)        6
+        <deduplicated_symbol>  (in libsystem_malloc.dylib)        6
+        ???  (in <unknown binary>)        6
+        _CFStringGetUTF8PtrWithOptions  (in CoreFoundation)        6
+        __39-[RBAssertionManager processDidLaunch:]_block_invoke.70  (in RunningBoard)        6
+        _dispatch_block_async_invoke2  (in libdispatch.dylib)        6
+        _dispatch_mach_invoke  (in libdispatch.dylib)        6
+        _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib)        6
+        _objc_rootDealloc  (in libobjc.A.dylib)        6
+        madvise  (in libsystem_kernel.dylib)        6
+        -[OS_dispatch_object dealloc]  (in libdispatch.dylib)        5
+        -[RBProcess description]  (in RunningBoard)        5
+        _CFCreateArrayStorage  (in CoreFoundation)        5
+        _CFStringGetCStringPtrInternal  (in CoreFoundation)        5
+        _dispatch_lane_serial_drain  (in libdispatch.dylib)        5
+
+Binary Images:
+       runningboardd (1084.40.7) /usr/libexec/runningboardd
+       libobjc.A.dylib (973.1) /usr/lib/libobjc.A.dylib
+       libsharedcache.dylib (0) /usr/lib/libsharedcache.dylib
+       libdyld.dylib (27104) /usr/lib/system/libdyld.dylib
+       dyld (1.0.0 - 27104) /usr/lib/dyld
+       libsystem_kernel.dylib (13432.41.4) /usr/lib/system/libsystem_kernel.dylib
+       libsystem_pthread.dylib (553.40.2) /usr/lib/system/libsystem_pthread.dylib
+       libsystem_notify.dylib (368.40.2) /usr/lib/system/libsystem_notify.dylib
+       libsystem_c.dylib (1786.40.6) /usr/lib/system/libsystem_c.dylib
+       libswiftCore.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftCore.dylib
+       com.apple.Foundation (6.9 - 5027.1.8) /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       libsystem_malloc.dylib (886.41.1) /usr/lib/system/libsystem_malloc.dylib
+       libsystem_darwin.dylib (1786.40.6) /usr/lib/system/libsystem_darwin.dylib
+       com.apple.CoreGraphics (2.0 - 2050.1.6) /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       com.apple.SkyLight (1.600.0 - 957.8.8) /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+       com.apple.Network (1.0 - 6681.41.1) /System/Library/Frameworks/Network.framework/Versions/A/Network
+       com.apple.CoreDisplay (291.4 - 291.4) /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+       com.apple.DebugSymbols (219 - 219) /System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols
+       com.apple.UniformTypeIdentifiers (709 - 709) /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+       libswift_Concurrency.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswift_Concurrency.dylib
+       com.apple.CoreFoundation (6.9 - 5027.1.8) /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       libxpc.dylib (3298.40.28) /usr/lib/system/libxpc.dylib
+       libcorecrypto.dylib (2109.40.22) /usr/lib/system/libcorecrypto.dylib
+       libsystem_info.dylib (603.40.2) /usr/lib/system/libsystem_info.dylib
+       libc++abi.dylib (2200.32) /usr/lib/libc++abi.dylib
+       com.apple.ColorSync (4.13.0 - 3929.1.5) /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+       com.apple.framework.IOKit (2.0.2 - 100288.40.8.0.1) /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+       com.apple.security (7.0 - 62460.40.78) /System/Library/Frameworks/Security.framework/Versions/A/Security
+       libsystem_coreservices.dylib (203.1.1) /usr/lib/system/libsystem_coreservices.dylib
+       com.apple.accessibility.AXCoreUtilities (1.0 - 1) /System/Library/PrivateFrameworks/AXCoreUtilities.framework/Versions/A/AXCoreUtilities
+       libsystem_trace.dylib (1966.40.15.0.2) /usr/lib/system/libsystem_trace.dylib
+       libsystem_blocks.dylib (98.1) /usr/lib/system/libsystem_blocks.dylib
+       libdispatch.dylib (1605.40.4) /usr/lib/system/libdispatch.dylib
+       libsystem_platform.dylib (402.40.3) /usr/lib/system/libsystem_platform.dylib
+       libsystem_featureflags.dylib (111) /usr/lib/system/libsystem_featureflags.dylib
+       libc++.1.dylib (2200.32) /usr/lib/libc++.1.dylib
+       libicucore.A.dylib (78138) /usr/lib/libicucore.A.dylib
+       com.apple.CoreServices.CarbonCore (1333 - 1333) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+       com.apple.CoreServicesInternal (505 - 505) /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+       com.apple.LaunchServices (1141.1 - 1141.1) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+       com.apple.ATSUI (1.0 - 1) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATSUI.framework/Versions/A/ATSUI
+       libswiftDispatch.dylib (1605.40.4) /usr/lib/swift/libswiftDispatch.dylib
+       com.apple.RunningBoardServices (1.0 - 1084.40.7) /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+       com.apple.BaseBoard (827.2.3 - 827.2.3) /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+       libMobileGestalt.dylib (1622.40.11) /usr/lib/libMobileGestalt.dylib
+       com.apple.analyticsd (1.0 - 1) /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+       libsqlite3.dylib (408) /usr/lib/libsqlite3.dylib
+       libsystem_containermanager.dylib (833.40.18.0.1) /usr/lib/system/libsystem_containermanager.dylib
+       libCheckFix.dylib (33) /usr/lib/libCheckFix.dylib
+       com.apple.CSStore (1141.1 - 1141.1) /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+       com.apple.IOSurface (403.1 - 403.1) /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+       libswiftos.dylib (1090.40.3) /usr/lib/swift/libswiftos.dylib
+       libswiftObjectiveC.dylib (973.1) /usr/lib/swift/libswiftObjectiveC.dylib
+       com.apple.TCC (1.0 - 1) /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+       libsystem_asl.dylib (409.40.3) /usr/lib/system/libsystem_asl.dylib
+       com.apple.CoreLocation.LocationEssentials (1.0 - 1) /System/Library/Frameworks/_LocationEssentials.framework/Versions/A/_LocationEssentials
+       com.apple.CoreData (120 - 1634) /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+       com.apple.SystemConfiguration (1.21 - 1.21) /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+       com.apple.CollectionsInternal (1.2.0 - 5027.1.6) /System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal
+       com.apple.AtomicsInternal (1.1.0 - 5027.1.6) /System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal
+       libsandbox.1.dylib (3051.41.1) /usr/lib/libsandbox.1.dylib
+       com.apple.AppleKeyStore (1.0 - 1.0) /System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore
+       com.apple.biome.BiomeFoundation (1.0 - 259) /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+       com.apple.proactive.support.ProactiveSupport (1.0 - 425) /System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport
+       com.apple.ProtocolBuffer (1 - 326.21.9.18.1) /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+       com.apple.Accounts (113 - 113) /System/Library/Frameworks/Accounts.framework/Versions/A/Accounts
+       com.apple.UserManagement (1.0 - 1) /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+       com.apple.OpenDirectory (27.2 - 737.40.2) /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+       com.apple.CFOpenDirectory (27.2 - 737.40.2) /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+       libobjcMsgSend.dylib (973.1) /usr/lib/objc/libobjcMsgSend.dylib
+       com.apple.CFNetwork (1.0 - 3896.200.61) /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+       com.apple.IntelligencePlatformLibrary (441.26.3) /System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary
+       com.apple.ExtensionFoundation (97 - 97) /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation
+       com.apple.BoardServices (1.0 - 827.2.3) /System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices
+       libswiftXPC.dylib (167.0.2) /usr/lib/swift/libswiftXPC.dylib
+       libswift_StringProcessing.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswift_StringProcessing.dylib
+       com.apple.combine (1.0 - 3023) /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+       com.apple.ImageIO (3.3.0 - 2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+       com.apple.QuartzCore (1223.10.17.2 - 1223.10.17.2) /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+       libAccessibility.dylib (3245.8.6.2) /usr/lib/libAccessibility.dylib
+       libFontRegistry.dylib (425) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+       com.apple.CoreText (910 - 910) /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       com.apple.AE (944 - 944) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+       com.apple.spotlight.metadata.utilities (1.0 - 2465.1.9.400) /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+       com.apple.UserNotifications (1.0 - 720.2.7) /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+       libenergytrace.dylib (23) /usr/lib/libenergytrace.dylib
+       com.apple.HIToolbox (2.1.1 - 1273.14) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+       com.apple.FrontBoardServices (1153.2.2 - 1153.2.2) /System/Library/PrivateFrameworks/FrontBoardServices.framework/Versions/A/FrontBoardServices
+       com.apple.coreui (2.1 - 1011.4) /System/Library/PrivateFrameworks/CoreUI.framework/Versions/A/CoreUI
+       com.apple.PowerLog (1.0 - 1) /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog
+       com.apple.biome.BiomeStorage (1.0 - 259) /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+       com.apple.biome.BiomeStreams (1.0 - 259) /System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams
+       libusrtcp.dylib (6681.41.1) /usr/lib/libusrtcp.dylib
+       libboringssl.dylib (583.40.6) /usr/lib/libboringssl.dylib
+       libsystem_networkextension.dylib (2365.40.3.0.2) /usr/lib/system/libsystem_networkextension.dylib
+       libdns_services.dylib (3111.40.45) /usr/lib/libdns_services.dylib
+       com.apple.security.CryptoKit (1.0 - 1) /System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit
+       com.apple.MobileAssets (1.0 - 2215.41.3) /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+       com.apple.SoftwareUpdateCoreSupport (1.0 - 1) /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+       libsystem_sandbox.dylib (3051.41.1) /usr/lib/system/libsystem_sandbox.dylib
+       com.apple.aps.framework (4.0 - 4.0) /System/Library/PrivateFrameworks/ApplePushService.framework/Versions/A/ApplePushService
+       com.apple.commonutilities (8.0 - 900) /System/Library/PrivateFrameworks/CommonUtilities.framework/Versions/A/CommonUtilities
+       libobjcMsgSend1.dylib (973.1) /usr/lib/objc/libobjcMsgSend1.dylib
+       com.apple.BiomeLibrary (441.26.3) /System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary
+       com.apple.CoreUtils (9.0 - 910.33) /System/Library/PrivateFrameworks/CoreUtils.framework/Versions/A/CoreUtils
+       com.apple.HIServices (1.22 - 835.6) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices
+       libswiftObservation.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftObservation.dylib
+       libswiftSynchronization.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftSynchronization.dylib
+       com.apple.biome.CascadeSets (1.0 - 259) /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets
+       com.apple.PerformanceAnalysis (1.441 - 441) /System/Library/PrivateFrameworks/PerformanceAnalysis.framework/Versions/A/PerformanceAnalysis
+       com.apple.corelocation (3186.0.22 - 3186.0.22) /System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation
+       com.apple.AttributeGraph (8.1.3 - 8.1.3) /System/Library/PrivateFrameworks/AttributeGraph.framework/Versions/A/AttributeGraph
+       libswiftCoreFoundation.dylib (2412) /usr/lib/swift/libswiftCoreFoundation.dylib
+       com.apple.vImage (8.1 - 650.40.4) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+       com.apple.InternationalSupport (1.0 - 74) /System/Library/PrivateFrameworks/InternationalSupport.framework/Versions/A/InternationalSupport
+       libsystem_symptoms.dylib (2394.40.17) /usr/lib/system/libsystem_symptoms.dylib
+       com.apple.framework.DFRFoundation (1.0 - 298.1.2) /System/Library/PrivateFrameworks/DFRFoundation.framework/Versions/A/DFRFoundation
+       com.apple.CoreSVG (1.0 - 362) /System/Library/PrivateFrameworks/CoreSVG.framework/Versions/A/CoreSVG
+       libxml2.2.dylib (40.1) /usr/lib/libxml2.2.dylib
+       libFontParser.dylib (463.1.0.1) /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+       com.apple.IOGPU (162.16.1 - 162.16.1) /System/Library/PrivateFrameworks/IOGPU.framework/Versions/A/IOGPU
+       com.apple.Metal (383.1 - 383.1) /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+       com.apple.IOAccelerator (491 - 491) /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+       com.apple.CoreVideo (1.8 - 776.2) /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+       com.apple.CoreMedia (1.0 - 3385.14.5.2) /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+       com.apple.pluginkit.framework (1.0 - 1) /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+       com.apple.AuthKit (1.0 - 1) /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit
+       com.apple.DiskArbitration (2.7 - 2.7) /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+       com.apple.Metadata (27.2 - 2465.1.9.400) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+       com.apple.imfoundation (10.0 - 1000) /System/Library/PrivateFrameworks/IMFoundation.framework/Versions/A/IMFoundation
+       com.apple.idsfoundation (10.0 - 1000) /System/Library/PrivateFrameworks/IDSFoundation.framework/Versions/A/IDSFoundation
+       com.apple.loginsupport (3.0 - 273.2.1) /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+       com.apple.ProtectedCloudStorage (1.0 - 1) /System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Versions/A/ProtectedCloudStorage
+       com.apple.AppSupport (1.0.0 - 29) /System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport
+       com.apple.TrialProto (1.0 - 511.1.2) /System/Library/PrivateFrameworks/TrialProto.framework/Versions/A/TrialProto
+       com.apple.trial (1.0 - 511.1.2) /System/Library/PrivateFrameworks/Trial.framework/Versions/A/Trial
+       com.apple.CoreNLP (1.0 - 313) /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+       liblangid.dylib (140) /usr/lib/liblangid.dylib
+       com.apple.ReflectionInternal (1.0.0 - 5027.1.6) /System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal
+       com.apple.RuntimeInternal (1.0.0 - 5027.1.6) /System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal
+       libswift_RegexParser.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswift_RegexParser.dylib
+       com.apple.CrashReporterSupport (10.13 - 15146) /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+       com.apple.CoreServices.OSServices (1141.1 - 1141.1) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+       com.apple.biome.BiomePubSub (1.0 - 259) /System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub
+       com.apple.FileProvider (4838.41.1 - 4838.41.1) /System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider
+       com.apple.BackBoardServices (1.0 - 1.0) /System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices
+       com.apple.CoreAutoLayout (1.0 - 35) /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+       libapp_launch_measurement.dylib (17) /usr/lib/libapp_launch_measurement.dylib
+       com.apple.Gestures (9127.1.13.1.411 - 9127.1.13.1.411) /System/Library/PrivateFrameworks/Gestures.framework/Versions/A/Gestures
+       com.apple.RenderBox (8.1.13 - 8.1.13) /System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox
+       com.apple.coreservices.SharedFileList (225 - 225) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+       com.apple.VideoToolbox (1.0 - 3385.14.5.2) /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+       com.apple.SwiftData (1.0 - 187) /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData
+       com.apple.SFSymbolsFramework (1 - 207) /System/Library/PrivateFrameworks/SFSymbols.framework/Versions/A/SFSymbols
+       com.apple.IconFoundation (494 - 494) /System/Library/PrivateFrameworks/IconFoundation.framework/Versions/A/IconFoundation
+       com.apple.IconServices (494 - 494) /System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices
+       libPng.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+       com.apple.FramePacing (1.0 - 1) /System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing
+       com.apple.CoreImage (27.0.0 - 1667.40.6) /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+       com.apple.locationsupport (3186.0.22 - 3186.0.22) /System/Library/PrivateFrameworks/LocationSupport.framework/Versions/A/LocationSupport
+       com.apple.CoreServices.FSEvents (1433 - 1433) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+       libswiftUniformTypeIdentifiers.dylib (917.1.12.406) /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+       com.apple.MobileKeyBag (2.0 - 1.0) /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+       libsystem_configuration.dylib (1453.40.1) /usr/lib/system/libsystem_configuration.dylib
+       libobjcMsgSend2.dylib (973.1) /usr/lib/objc/libobjcMsgSend2.dylib
+       libBNNS.dylib (2212.41.1) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+       com.apple.CoreWiFi (1.0 - 1042.8) /System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+       libquic.dylib (6681.41.1) /usr/lib/libquic.dylib
+       com.apple.biome.BiomeDSL (1.0 - 259) /System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL
+       com.apple.GenerationalStorage (2.0 - 413) /System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/GenerationalStorage
+       libDiagnosticMessagesClient.dylib (113) /usr/lib/libDiagnosticMessagesClient.dylib
+       com.apple.Sharing (2131.21.31.1.3 - 2131.21.31.1.3) /System/Library/PrivateFrameworks/Sharing.framework/Versions/A/Sharing
+       com.apple.audio.AudioToolboxCore (1.0 - 1638.213) /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+       com.apple.MallocStackLogging (1.0 - 65000) /System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging
+       libswiftSystem.dylib (5027.0.67) /usr/lib/swift/libswiftSystem.dylib
+       libswiftRegexBuilder.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftRegexBuilder.dylib
+       com.apple.siri.flatbuffer.AppleFlatBuffers (1) /System/Library/PrivateFrameworks/AppleFlatBuffers.framework/Versions/A/AppleFlatBuffers
+       com.apple.InternalSwiftProtobuf (1.0 - 1.26.0) /System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf
+       com.apple.audio.caulk (1.0 - 247) /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+       com.apple.GeoServicesCore (1.0 - 2076.21.9.18.7) /System/Library/PrivateFrameworks/GeoServicesCore.framework/Versions/A/GeoServicesCore
+       com.apple.CryptoTokenKit (1.0 - 1) /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+       com.apple.LocalAuthentication (1.0 - 2319.40.43) /System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication
+       com.apple.CoreTime (340.0.14 - 340.0.14) /System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime
+       libspindump.dylib (453.1) /usr/lib/libspindump.dylib
+       libobjcMsgSend3.dylib (973.1) /usr/lib/objc/libobjcMsgSend3.dylib
+       libBLAS.dylib (1617.40.9) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+       com.apple.audio.CoreAudio (5.0 - 5.0) /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+       com.apple.CoreBluetooth (2701.7.2) /System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth
+       com.apple.RemoteServiceDiscovery (1.0 - 245.40.9) /System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery
+       com.apple.SymptomDiagnosticReporter (1.0 - 469.40.3) /System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter
+       com.apple.MultitouchSupport.framework (10410.4 - 10410.4) /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+       com.apple.osanalytics.OSAnalytics (1.0 - 1) /System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics
+       com.apple.security.octagontrust (1.0 - 1) /System/Library/PrivateFrameworks/OctagonTrust.framework/Versions/A/OctagonTrust
+       com.apple.IOSurfaceAccelerator (1.0.0 - 1.0.0) /System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator
+       com.apple.VideoToolboxParavirtualizationSupport (71.0.14 - 71.0.14) /System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport
+       com.apple.LinguisticData (1.0 - 483.10) /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+       libobjcMsgSend4.dylib (973.1) /usr/lib/objc/libobjcMsgSend4.dylib
+       com.apple.GeoServices (1.0 - 2076.21.9.18.7) /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/GeoServices
+       com.apple.audio.toolbox.AudioToolbox (1.14 - 1.14) /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox
+       com.apple.MediaExperience (1.0 - 1) /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+       com.apple.framework.CoreWLAN (16.0 - 1657) /System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN
+       com.apple.CorePhoneNumbers (1.0 - 1) /System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers
+       com.apple.AAAFoundation (1.0 - 1) /System/Library/PrivateFrameworks/AAAFoundation.framework/Versions/A/AAAFoundation
+       com.apple.security.KeychainCircle.KeychainCircle (1.0 - 1) /System/Library/PrivateFrameworks/KeychainCircle.framework/Versions/A/KeychainCircle
+       libobjcMsgSend5.dylib (973.1) /usr/lib/objc/libobjcMsgSend5.dylib
+       com.apple.MSUDataAccessor (1.0 - 1) /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
+       com.apple.SoftwareUpdateCoreConnect (1.0 - 1) /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+       com.apple.Lexicon-framework (1.0 - 219) /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+       com.apple.speech.synthesis.framework (9.2.22 - 9.2.22) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/SpeechSynthesis.framework/Versions/A/SpeechSynthesis
+       com.apple.LocalAuthenticationCore (2319.40.43) /System/Library/PrivateFrameworks/LocalAuthenticationCore.framework/Versions/A/LocalAuthenticationCore
+       com.apple.AssertionServices (1.0 - 1084.40.7) /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+       com.apple.audio.AVFAudio (1.0 - 794.210) /System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio
+       com.apple.AppleJPEG (1.0 - 1) /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+       com.apple.GraphicsServices (1.0 - 1.0) /System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices
+       com.apple.StreamingZip (1.0 - 1) /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip
+       com.apple.CoreAuthentication.SharedUtils (1.0 - 2319.40.43) /System/Library/Frameworks/LocalAuthentication.framework/Support/SharedUtils.framework/Versions/A/SharedUtils
+       com.apple.AppleSystemInfo (3.1.5 - 3.1.5) /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+       com.apple.DiskManagement (15.0 - 1076.40.4) /System/Library/PrivateFrameworks/DiskManagement.framework/Versions/A/DiskManagement
+       com.apple.security.CryptoKit-C-Bridging (1.0 - 1) /System/Library/PrivateFrameworks/CryptoKitCBridging.framework/Versions/A/CryptoKitCBridging
+       com.apple.IOMobileFramebuffer (343.0.0 - 343.0.0) /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+       com.apple.MediaAccessibility (1.0 - 153) /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility
+       com.apple.LoggingSupport (1.0 - 1966.40.15.0.2) /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+       liboah.dylib (385) /usr/lib/liboah.dylib
+       com.apple.DeviceRecovery (1.0 - 1) /System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery
+       com.apple.Heimdal (4.0 - 2.0) /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+       com.apple.MetalPerformanceShaders.MPSCore (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+       libvDSP.dylib (1155) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+       libSessionUtility.dylib (449.205) /System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib
+       com.apple.imgaudio.AudioAnalytics (1.0 - 1) /System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics
+       libTIFF.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+       libsystem_dnssd.dylib (3111.40.45) /usr/lib/system/libsystem_dnssd.dylib
+       libbootpolicy.dylib (304.40.3) /usr/lib/libbootpolicy.dylib
+       libIOReport.dylib (116) /usr/lib/libIOReport.dylib
+       libobjcMsgSend6.dylib (973.1) /usr/lib/objc/libobjcMsgSend6.dylib
+       com.apple.CoreSymbolication (64578.104.1) /System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication
+       com.apple.securityfoundation (6.0 - 55294.0.2) /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+       com.apple.WiFiPeerToPeer (877.7.0 - 877.7) /System/Library/PrivateFrameworks/WiFiPeerToPeer.framework/Versions/A/WiFiPeerToPeer
+       libarchive.2.dylib (182.40.6) /usr/lib/libarchive.2.dylib
+       libquarantine.dylib (217.40.5) /usr/lib/system/libquarantine.dylib
+       com.apple.AggregateDictionary (1.0 - 1) /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+       com.apple.coreservices.BackgroundTaskManagement (1.0 - 104) /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+       com.apple.xpc.AppServerSupport (1.0 - 3298.40.28) /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+       com.apple.audio.AudioSession (1.0 - 449.205) /System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession
+       com.apple.MetalPerformanceShaders.MPSNeuralNetwork (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+       com.apple.InternationalTextSearch (1.0 - 1) /System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch
+       libcopyfile.dylib (260.40.4) /usr/lib/system/libcopyfile.dylib
+       libobjcMsgSend7.dylib (973.1) /usr/lib/objc/libobjcMsgSend7.dylib
+       libperfcheck.dylib (46.40.2) /usr/lib/libperfcheck.dylib
+       com.apple.desktopservices (27.2 - 1857.1.9.100) /System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Versions/A/DesktopServicesPriv
+       libswiftDistributed.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftDistributed.dylib
+       libAudioStatistics.dylib (300.205) /usr/lib/libAudioStatistics.dylib
+       com.apple.MetalPerformanceShaders.MPSImage (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+       com.apple.MessageSecurity (1.0 - 341.40.12) /System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity
+       com.apple.xpc.RemoteXPC (1.0 - 3298.40.28) /System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC
+       com.apple.ArgumentParserInternal (1.0 - 1.20.2) /System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal
+       libRosetta.dylib (385) /usr/lib/libRosetta.dylib
+       com.apple.Bluetooth (1.0 - 1) /System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth
+       com.apple.IO80211 (1.0 - 1) /System/Library/PrivateFrameworks/IO80211.framework/Versions/A/IO80211
+       com.apple.NetFS (6.0 - 4.0) /System/Library/Frameworks/NetFS.framework/Versions/A/NetFS
+       com.apple.HID (1.0 - 1) /System/Library/PrivateFrameworks/HID.framework/Versions/A/HID
+       com.apple.biome.BiomeSync (1.0 - 259) /System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync
+       com.apple.private.SystemPolicy (1.0 - 1) /System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy
+       com.apple.PoirotUDFs (1.0 - 1) /System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs
+       com.apple.URLFormatting (317 - 317) /System/Library/PrivateFrameworks/URLFormatting.framework/Versions/A/URLFormatting
+       libobjcMsgSend8.dylib (973.1) /usr/lib/objc/libobjcMsgSend8.dylib
+       libFDR.dylib (1636.40.11) /usr/lib/libFDR.dylib
+       com.apple.InstalledContentLibrary (1.0 - 1.0) /System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary
+       libAXSafeCategoryBundle.dylib (3245.8.6.2) /usr/lib/libAXSafeCategoryBundle.dylib
+       com.apple.WatchdogClient.framework (1.0 - 334.40.4) /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+       com.apple.print.framework.PrintCore (19 - 610.1) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/PrintCore.framework/Versions/A/PrintCore
+       com.apple.PoirotSchematizer (1.0 - 1) /System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer
+       com.apple.accessibility.PhotosensitivityProcessing (1.0 - 1) /System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing
+       libGFXShared.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib
+       com.apple.opengl (24.0.2 - 24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+       libGL.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+       libCoreVMClient.dylib (405) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib
+       libCVMSPluginSupport.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib
+       com.apple.IOAccelMemoryInfo (1.0 - 1) /System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo
+       com.apple.audio.midi.CoreMIDI (2.0 - 88) /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+       com.apple.MetalPerformanceShaders.MetalPerformanceShaders (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+       libgermantok.dylib (31) /usr/lib/libgermantok.dylib
+       libtailspin.dylib (268) /usr/lib/libtailspin.dylib
+       com.apple.Symbolication (64578.132.1) /System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication
+       libswiftAccelerate.dylib (82) /usr/lib/swift/libswiftAccelerate.dylib
+       libpam.2.dylib (35) /usr/lib/libpam.2.dylib
+       com.apple.security.SwiftASN1Internal (1.0 - 1) /System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal
+       libTLE.dylib (94) /usr/lib/libTLE.dylib
+       com.apple.FeatureFlagsSupport (1.0 - 111) /System/Library/PrivateFrameworks/FeatureFlagsSupport.framework/Versions/A/FeatureFlagsSupport
+       com.apple.cocoa.IconRendering (1.0 - 120) /System/Library/PrivateFrameworks/IconRendering.framework/Versions/A/IconRendering
+       libobjcMsgSend9.dylib (973.1) /usr/lib/objc/libobjcMsgSend9.dylib
+       com.apple.CloudServices (1.0 - 747.40.9) /System/Library/PrivateFrameworks/CloudServices.framework/Versions/A/CloudServices
+       libate.dylib (3.0.11) /usr/lib/libate.dylib
+       libobjcMsgSend10.dylib (973.1) /usr/lib/objc/libobjcMsgSend10.dylib
+       com.apple.AFKUser (1) /System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser
+       com.apple.SILManager (68.8.4 - 68.8.4) /System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager
+       com.apple.ProDisplayLibrary (11.1.2 - 11.1.2) /System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary
+       com.apple.BackBoardHIDEventFoundation (1.0 - 1) /System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation
+       libamsupport.dylib (475.40.7) /usr/lib/libamsupport.dylib
+       com.apple.TimeMachine (1.0 - 1) /System/Library/PrivateFrameworks/TimeMachine.framework/Versions/A/TimeMachine
+       libswift_DarwinFoundation1.dylib (428.40.1) /usr/lib/swift/libswift_DarwinFoundation1.dylib
+       com.apple.APFS (3288.41.1 - 3288.41.1) /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+       com.apple.LightweightCodeRequirements (1.0 - 1) /System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements
+       libswiftCompression.dylib (18) /usr/lib/swift/libswiftCompression.dylib
+       libmis.dylib (487.0.2) /usr/lib/libmis.dylib
+       libcrypto.46.dylib (111.41.2) /usr/lib/libcrypto.46.dylib
+       libpartition2_dynamic.dylib (3696.40.14.0.1) /usr/lib/libpartition2_dynamic.dylib
+       libcoretls.dylib (189.40.2) /usr/lib/libcoretls.dylib
+       com.apple.internal.XPCDistributed (1.0 - 1) /System/Library/PrivateFrameworks/XPCDistributed.framework/Versions/A/XPCDistributed
+       libobjcMsgSend11.dylib (973.1) /usr/lib/objc/libobjcMsgSend11.dylib
+       libswiftQuartzCore.dylib (5) /usr/lib/swift/libswiftQuartzCore.dylib
+       libcups.2.dylib (532) /usr/lib/libcups.2.dylib
+       com.apple.SampleAnalysis (1.0 - 441) /System/Library/PrivateFrameworks/SampleAnalysis.framework/Versions/A/SampleAnalysis
+       libxar.1.dylib (516.40.4) /usr/lib/libxar.1.dylib
+       libbsm.0.dylib (91.40.2) /usr/lib/libbsm.0.dylib
+       libutil.dylib (78) /usr/lib/libutil.dylib
+       com.apple.BiometricKit (1.0 - 578.40.7) /System/Library/PrivateFrameworks/BiometricKit.framework/Versions/A/BiometricKit
+       com.apple.AppleDeviceQuerySupport (1.0 - 459.40.2) /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport
+       com.apple.tightbeam (1.0 - 631.40.4) /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+       libswiftCoreMIDI.dylib (6) /usr/lib/swift/libswiftCoreMIDI.dylib
+       libswiftCoreAudio.dylib (482.208) /usr/lib/swift/libswiftCoreAudio.dylib
+       com.apple.PoirotSQLite (1.0 - 1) /System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite
+       libhvf.dylib (14) /usr/lib/libhvf.dylib
+       libobjcMsgSend12.dylib (973.1) /usr/lib/objc/libobjcMsgSend12.dylib
+       com.apple.openscripting (1.7 - 201) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/OpenScripting.framework/Versions/A/OpenScripting
+       com.apple.DictionaryServices (1.2 - 383.8) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+       libobjcMsgSend13.dylib (973.1) /usr/lib/objc/libobjcMsgSend13.dylib
+       com.apple.signpost.SignpostSupport (1.205 - 205) /System/Library/PrivateFrameworks/SignpostSupport.framework/Versions/A/SignpostSupport
+       libswiftDarwin.dylib (428.40.1) /usr/lib/swift/libswiftDarwin.dylib
+       libCoreStorage.dylib (572.40.2.0.1) /usr/lib/libCoreStorage.dylib
+       com.apple.DataFrame (1.0 - 55.40.2) /System/Library/Frameworks/TabularData.framework/Versions/A/TabularData
+       com.apple.TextureIO (3.10.12 - 3.10.12) /System/Library/PrivateFrameworks/TextureIO.framework/Versions/A/TextureIO
+       libobjcMsgSend14.dylib (973.1) /usr/lib/objc/libobjcMsgSend14.dylib
+       com.apple.HIDDisplay (1.0 - 1) /System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay
+       com.apple.MetalPerformanceShaders.MPSRayIntersector (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+       libLinearAlgebra.dylib (1617.40.9) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+       com.apple.private.AppleMobileFileIntegrity-fmk (1.0 - 1) /System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity
+       com.apple.perfdata (1.0 - 135.40.4) /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
+       com.apple.MobileSystemServices (1.0 - 1) /System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices
+       com.apple.ASEProcessing (1.59.0 - 1.59.0) /System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing
+       libReverseProxyDevice.dylib (114.40.2) /usr/lib/libReverseProxyDevice.dylib
+       com.apple.MetalPerformanceShaders.MPSNDArray (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+       com.apple.MPSHost (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost
+       com.apple.gpusw.MetalTools (1.0 - 1) /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+       com.apple.OSLog (1.0 - 1966.40.15.0.2) /System/Library/Frameworks/OSLog.framework/Versions/A/OSLog
+       com.apple.kperf (1.0 - 1) /System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf
+       com.apple.private.XprotectFrameWork.XprotectFramework (1.0 - 1) /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XprotectFramework
+       libresolv.9.dylib (99) /usr/lib/libresolv.9.dylib
+       libobjcMsgSend15.dylib (973.1) /usr/lib/objc/libobjcMsgSend15.dylib
+       libllvm-flatbuffers.dylib (32023.922.4) /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+       libobjcMsgSend16.dylib (973.1) /usr/lib/objc/libobjcMsgSend16.dylib
+       libswiftCoreLocation.dylib (57) /usr/lib/swift/libswiftCoreLocation.dylib
+       libGLImage.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib
+       libxslt.1.dylib (22) /usr/lib/libxslt.1.dylib
+       libobjcMsgSend17.dylib (973.1) /usr/lib/objc/libobjcMsgSend17.dylib
+       com.apple.QD (4.0 - 451) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/QD.framework/Versions/A/QD
+       com.apple.Kerberos (3.0 - 1) /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos
+       com.apple.AppleIDAuthSupport (1.0 - 1) /System/Library/PrivateFrameworks/AppleIDAuthSupport.framework/Versions/A/AppleIDAuthSupport
+       com.apple.audio.IOKitten (300.1 - 300.1) /System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten
+       libobjcMsgSend18.dylib (973.1) /usr/lib/objc/libobjcMsgSend18.dylib
+       libSparseBLAS.dylib (196.0.1) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+       libiconv.2.dylib (123) /usr/lib/libiconv.2.dylib
+       com.apple.TimeSync (1.0 - 1510.9) /System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync
+       com.apple.SearchKit (1.4.2 - 1.4.2) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+       com.apple.Engram (1.0 - 1) /System/Library/PrivateFrameworks/Engram.framework/Versions/A/Engram
+       com.apple.CoreLocation.LocationLogEncryption (3186.0.22) /System/Library/PrivateFrameworks/LocationLogEncryption.framework/Versions/A/LocationLogEncryption
+       libobjcMsgSend19.dylib (973.1) /usr/lib/objc/libobjcMsgSend19.dylib
+       libAppleArchive.dylib (469.40.4) /usr/lib/libAppleArchive.dylib
+       com.apple.multiverse (1.0 - 120) /System/Library/PrivateFrameworks/MultiverseSupport.framework/Versions/A/MultiverseSupport
+       com.apple.RunningBoard (1.0 - 1084.40.7) /System/Library/PrivateFrameworks/RunningBoard.framework/Versions/A/RunningBoard
+       libncurses.5.4.dylib (85) /usr/lib/libncurses.5.4.dylib
+       com.apple.libktrace (1.0 - 706.40.6) /System/Library/PrivateFrameworks/ktrace.framework/Versions/A/ktrace
+       com.apple.GSS (4.0 - 2.0) /System/Library/Frameworks/GSS.framework/Versions/A/GSS
+       com.apple.MediaKit (16 - 944) /System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit
+       com.apple.EFILogin (2.0 - 2) /System/Library/PrivateFrameworks/EFILogin.framework/Versions/A/EFILogin
+       com.apple.private.yara (1.0 - 1) /System/Library/PrivateFrameworks/yara.framework/Versions/A/yara
+       com.apple.IPConfiguration (1.21 - 1.21) /System/Library/PrivateFrameworks/IPConfiguration.framework/Versions/A/IPConfiguration
+       libInterpreterSecurity.dylib (823.40.13) /usr/lib/libInterpreterSecurity.dylib
+       com.apple.OTSVG (1.0 - 910) /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+       com.apple.audio.coreaudio.Stravinsky (1.0 - 1) /System/Library/PrivateFrameworks/CoreAudioOrchestration.framework/Versions/A/CoreAudioOrchestration
+       com.apple.gpusw.GPURawCounter (35 - 35) /System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter
+       com.apple.MPSFunctions (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions
+       libssl.48.dylib (111.41.2) /usr/lib/libssl.48.dylib
+       com.apple.MetalPerformanceShaders.MPSMatrix (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+       com.apple.audio.CoreAudio.IsolatedCoreAudioClient (1.0 - 1) /System/Library/PrivateFrameworks/IsolatedCoreAudioClient.framework/Versions/A/IsolatedCoreAudioClient
+       com.apple.DiskImagesFramework (710 - 710) /System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+       com.apple.GraphVisualizer (1.0 - 310) /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+       com.apple.MPSBenchmarkLoop (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop
+       com.apple.Accelerate (1.11 - Accelerate 1.11) /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+       libQuadrature.dylib (10) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+       libSparse.dylib (196.0.1) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+       libvMisc.dylib (1155) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+       com.apple.Accelerate.vecLib (3.11 - vecLib 3.11) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib
+       libobjcMsgSend20.dylib (973.1) /usr/lib/objc/libobjcMsgSend20.dylib
+       com.apple.ApplicationServices (48 - 66) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices
+       com.apple.ApplicationServices.ATS (377 - 603) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/ATS
+       com.apple.ColorSyncLegacy (4.13.0 - 1) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ColorSyncLegacy.framework/Versions/A/ColorSyncLegacy
+       com.apple.audio.units.AudioUnit (1.14 - 1.14) /System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit
+       com.apple.Carbon (160 - 170) /System/Library/Frameworks/Carbon.framework/Versions/A/Carbon
+       com.apple.CommonPanels (1.2.6 - 106.1) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/CommonPanels.framework/Versions/A/CommonPanels
+       com.apple.help (1.3.8 - 81) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/Help.framework/Versions/A/Help
+       com.apple.ImageCapture (2118.1 - 2118.1) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/ImageCapture.framework/Versions/A/ImageCapture
+       com.apple.ink.framework (10.15 - 227) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/Ink.framework/Versions/A/Ink
+       com.apple.securityhi (9.0 - 55011.0.1) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/SecurityHI.framework/Versions/A/SecurityHI
+       com.apple.speech.recognition.framework (6.0.5 - 6.0.5) /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/SpeechRecognition.framework/Versions/A/SpeechRecognition
+       libobjcMsgSend21.dylib (973.1) /usr/lib/objc/libobjcMsgSend21.dylib
+       libLAPACK.dylib (1617.40.9) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+       com.apple.CoreServices (1226 - 1226) /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+       com.apple.dt.DeveloperToolsSupport (24.20.2 - 24.20.2) /System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport
+       com.apple.DiscRecording (9.0.3 - 9030.4.5) /System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+       libGIF.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+       libJP2.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+       libJPEG.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+       libRadiance.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+       libHeimdalProxy.dylib (88) /System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib
+       com.apple.LDAPFramework (2.4.28 - 194.5) /System/Library/Frameworks/LDAP.framework/Versions/A/LDAP
+       libCoreFSCache.dylib (405) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib
+       libGLU.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+       libobjcMsgSend22.dylib (973.1) /usr/lib/objc/libobjcMsgSend22.dylib
+       libobjcMsgSend23.dylib (973.1) /usr/lib/objc/libobjcMsgSend23.dylib
+       com.apple.framework.Apple80211 (1.0 - 19177.1) /System/Library/PrivateFrameworks/Apple80211.framework/Versions/A/Apple80211
+       com.apple.AppleFSCompression (182.40.4 - 1.0) /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+       com.apple.AppleMSG (1.0 - 1) /System/Library/PrivateFrameworks/AppleMSG.framework/Versions/A/AppleMSG
+       com.apple.applesauce (1.0 - 17.7) /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+       com.apple.AppleVAFramework (6.2.10 - 6.2.10) /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+       com.apple.sharing.AutoUnlock (1.0 - 1) /System/Library/PrivateFrameworks/AutoUnlock.framework/Versions/A/AutoUnlock
+       com.apple.BackBoardHIDTouchEventProcessor (1.0 - 1) /System/Library/PrivateFrameworks/BackBoardHIDTouchEventProcessor.framework/Versions/A/BackBoardHIDTouchEventProcessor
+       com.apple.bom (14.0 - 280) /System/Library/PrivateFrameworks/Bom.framework/Versions/A/Bom
+       com.apple.BulkSymbolication (1.441 - 441) /System/Library/PrivateFrameworks/BulkSymbolication.framework/Versions/A/BulkSymbolication
+       com.apple.CMCaptureCore (1.0 - 764.41.11) /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+       com.apple.Centauri (1.0 - 1) /System/Library/PrivateFrameworks/Centauri.framework/Versions/A/Centauri
+       com.apple.CommonAuth (4.0 - 2.0) /System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth
+       com.apple.ConfigProfileHelper (18.0 - 1800) /System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper
+       com.apple.ConnectedMode (1.0 - 1) /System/Library/PrivateFrameworks/ConnectedMode.framework/Versions/A/ConnectedMode
+       libobjcMsgSend24.dylib (973.1) /usr/lib/objc/libobjcMsgSend24.dylib
+       libobjcMsgSend25.dylib (973.1) /usr/lib/objc/libobjcMsgSend25.dylib
+       com.apple.CoreUtilsExtras (1.0 - 1) /System/Library/PrivateFrameworks/CoreUtilsExtras.framework/Versions/A/CoreUtilsExtras
+       com.apple.DSExternalDisplay (3.1 - 380) /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+       com.apple.darwinup-framework (1.0 - 348.40.10) /System/Library/PrivateFrameworks/Darwinup.framework/Versions/A/Darwinup
+       com.apple.DiskImages2 (598.40.4 - 598.40.4) /System/Library/PrivateFrameworks/DiskImages2.framework/Versions/A/DiskImages2
+       com.apple.DynamicPrefetching (1.0 - 4) /System/Library/PrivateFrameworks/DynamicPrefetching.framework/Versions/A/DynamicPrefetching
+       com.apple.FeatureFlags (1.0 - 111) /System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags
+       com.apple.FontServices (1.0 - 1) /System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices
+       libXTFontStaticRegistryData.dylib (353) /System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib
+       libGPUCompilerUtils.dylib (32023.922.4) /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+       com.apple.GPUWrangler (8.1.12 - 8.1.12) /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+       libobjcMsgSend26.dylib (973.1) /usr/lib/objc/libobjcMsgSend26.dylib
+       com.apple.IOPresentment (67 - 67) /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+       com.apple.LocalAuthenticationCredentialServices (2319.40.43) /System/Library/PrivateFrameworks/LocalAuthenticationCredentialServices.framework/Versions/A/LocalAuthenticationCredentialServices
+       com.apple.MIL (3605.1 - 3605.1.1) /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+       com.apple.gpusw.MTL3On4 (1.0 - 1) /System/Library/PrivateFrameworks/MTL3On4.framework/Versions/A/MTL3On4
+       com.apple.marco (10.0 - 1000) /System/Library/PrivateFrameworks/Marco.framework/Versions/A/Marco
+       libobjcMsgSend27.dylib (973.1) /usr/lib/objc/libobjcMsgSend27.dylib
+       com.apple.sear.NSPredicateSecurityPolicy (1.0 - 1) /System/Library/PrivateFrameworks/NSPredicateSecurityPolicy.framework/Versions/A/NSPredicateSecurityPolicy
+       com.apple.NetAuth (6.2 - 6.2) /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth
+       com.apple.framework.netrb (1.0 - 1) /System/Library/PrivateFrameworks/Netrb.framework/Versions/A/Netrb
+       com.apple.OSEligibility (446.41.1) /System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility
+       libobjcMsgSend28.dylib (973.1) /usr/lib/objc/libobjcMsgSend28.dylib
+       com.apple.ParsingInternal (0.0.1 - 5027.1.6) /System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal
+       com.apple.PhoneNumbers (1.0 - 1) /System/Library/PrivateFrameworks/PhoneNumbers.framework/Versions/A/PhoneNumbers
+       com.apple.sharing.SharingCore (1.0 - 1) /System/Library/PrivateFrameworks/SharingCore.framework/Versions/A/SharingCore
+       libobjcMsgSend29.dylib (973.1) /usr/lib/objc/libobjcMsgSend29.dylib
+       com.apple.SoftLinking (1.0 - 72) /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+       com.apple.tailspin.TailspinSymbolication (1.0 - 268) /System/Library/PrivateFrameworks/TailspinSymbolication.framework/Versions/A/TailspinSymbolication
+       libobjcMsgSend30.dylib (973.1) /usr/lib/objc/libobjcMsgSend30.dylib
+       com.apple.TrustEvaluationAgent (2.0 - 40.40.1) /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent
+       com.apple.wallpaper.services (1.0 - 313.1.14.401) /System/Library/PrivateFrameworks/WallpaperServices.framework/Versions/A/WallpaperServices
+       com.apple.kperfdata (1.0 - 1) /System/Library/PrivateFrameworks/kperfdata.framework/Versions/A/kperfdata
+       libobjcMsgSend31.dylib (973.1) /usr/lib/objc/libobjcMsgSend31.dylib
+       libobjcMsgSend32.dylib (973.1) /usr/lib/objc/libobjcMsgSend32.dylib
+       libobjcMsgSend33.dylib (973.1) /usr/lib/objc/libobjcMsgSend33.dylib
+       libCRFSuite.dylib (55) /usr/lib/libCRFSuite.dylib
+       libCoreEntitlements.dylib (94) /usr/lib/libCoreEntitlements.dylib
+       libDiskUnlock.dylib (69) /usr/lib/libDiskUnlock.dylib
+       libEndpointSecuritySystem.dylib (657.40.27) /usr/lib/libEndpointSecuritySystem.dylib
+       libMatch.1.dylib (50.40.2) /usr/lib/libMatch.1.dylib
+       libParallelCompression.dylib (469.40.4) /usr/lib/libParallelCompression.dylib
+       libSMC.dylib (40) /usr/lib/libSMC.dylib
+       libSystem.B.dylib (1359.40.3) /usr/lib/libSystem.B.dylib
+       libThaiTokenizer.dylib (28) /usr/lib/libThaiTokenizer.dylib
+       libapple_nghttp2.dylib (43) /usr/lib/libapple_nghttp2.dylib
+       libbz2.1.0.dylib (49) /usr/lib/libbz2.1.0.dylib
+       libcharset.1.dylib (123) /usr/lib/libcharset.1.dylib
+       libcompression.dylib (212.41.1) /usr/lib/libcompression.dylib
+       libcoretls_cfhelpers.dylib (189.40.2) /usr/lib/libcoretls_cfhelpers.dylib
+       libcsfde.dylib (572.40.2.0.1) /usr/lib/libcsfde.dylib
+       libcurl.4.dylib (168.40.2) /usr/lib/libcurl.4.dylib
+       libdscsym.dylib (441) /usr/lib/libdscsym.dylib
+       libedit.3.dylib (65) /usr/lib/libedit.3.dylib
+       libexpat.1.dylib (49) /usr/lib/libexpat.1.dylib
+       libfakelink.dylib (5) /usr/lib/libfakelink.dylib
+       libheimdal-asn1.dylib (725.40.6) /usr/lib/libheimdal-asn1.dylib
+       liblzma.5.dylib (21) /usr/lib/liblzma.5.dylib
+       libmecab.dylib (1160.1.5) /usr/lib/libmecab.dylib
+       libmrc.dylib (3111.40.45) /usr/lib/libmrc.dylib
+       libsasl2.2.dylib (219) /usr/lib/libsasl2.2.dylib
+       libswiftPrespecialized.dylib (0) /usr/lib/libswiftPrespecialized.dylib
+       libtidy.A.dylib (21) /usr/lib/libtidy.A.dylib
+       libz.1.dylib (105) /usr/lib/libz.1.dylib
+       libswiftAppleArchive.dylib (469.40.4) /usr/lib/swift/libswiftAppleArchive.dylib
+       libswiftCoreImage.dylib (3) /usr/lib/swift/libswiftCoreImage.dylib
+       libswiftIOKit.dylib (1) /usr/lib/swift/libswiftIOKit.dylib
+       libswiftMetal.dylib (383.1) /usr/lib/swift/libswiftMetal.dylib
+       libswiftOSLog.dylib (10) /usr/lib/swift/libswiftOSLog.dylib
+       libswift_Builtin_float.dylib (6.4.2.1.9) /usr/lib/swift/libswift_Builtin_float.dylib
+       libswift_DarwinFoundation2.dylib (428.40.1) /usr/lib/swift/libswift_DarwinFoundation2.dylib
+       libswift_DarwinFoundation3.dylib (428.40.1) /usr/lib/swift/libswift_DarwinFoundation3.dylib
+       libswiftsimd.dylib (25) /usr/lib/swift/libswiftsimd.dylib
+       libcache.dylib (95) /usr/lib/system/libcache.dylib
+       libcommonCrypto.dylib (600041.40.3) /usr/lib/system/libcommonCrypto.dylib
+       libcompiler_rt.dylib (103.4) /usr/lib/system/libcompiler_rt.dylib
+       libkeymgr.dylib (31) /usr/lib/system/libkeymgr.dylib
+       libkxld.dylib (13432.41.4) /usr/lib/system/libkxld.dylib
+       libmacho.dylib (27104) /usr/lib/system/libmacho.dylib
+       libremovefile.dylib (96.40.3) /usr/lib/system/libremovefile.dylib
+       libsystem_collections.dylib (1786.40.6) /usr/lib/system/libsystem_collections.dylib
+       libsystem_darwindirectory.dylib (129.0.1) /usr/lib/system/libsystem_darwindirectory.dylib
+       libsystem_eligibility.dylib (446.41.1) /usr/lib/system/libsystem_eligibility.dylib
+       libsystem_m.dylib (3326.40.2) /usr/lib/system/libsystem_m.dylib
+       libsystem_sanitizers.dylib (32) /usr/lib/system/libsystem_sanitizers.dylib
+       libsystem_secinit.dylib (182.40.2) /usr/lib/system/libsystem_secinit.dylib
+       libsystem_trial.dylib (511.1.2) /usr/lib/system/libsystem_trial.dylib
+       libunwind.dylib (2200.5) /usr/lib/system/libunwind.dylib
+       libobjcMsgSend34.dylib (973.1) /usr/lib/objc/libobjcMsgSend34.dylib
+       libobjcMsgSend35.dylib (973.1) /usr/lib/objc/libobjcMsgSend35.dylib
